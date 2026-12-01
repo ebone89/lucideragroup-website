@@ -1,7 +1,7 @@
 # Lucid Era: Eleventy Build and Decap CMS
 
 Date: 2026-11-22
-Status: Draft for owner review
+Status: Approved by owner 2026-12-01
 Builds on: `2026-11-20-lucid-era-multisite-design.md` (the four-site rebuild, now complete on branch `claude/keen-bell-emsl7a`)
 
 ## Intent and why
