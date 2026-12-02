@@ -1,0 +1,48 @@
+{
+  "title": "Lucid Era Group | Headquarters",
+  "description": "Lucid Era Group is the Palatka, Florida umbrella for three independent companies: Lucid Era Technologies, Lucid Era Strategies, and Lucid Era Media.",
+  "kicker": "PALATKA, FLORIDA",
+  "heading": "Technology, strategy, and the",
+  "headingEm": "truth",
+  "intro": "Lucid Era Group is the umbrella for three independent companies. Each one keeps its own clients, its own work, and its own door.",
+  "readoutCommand": "$ status --all",
+  "readout": [
+    {
+      "label": "technologies ...",
+      "status": "ONLINE"
+    },
+    {
+      "label": "strategies .....",
+      "status": "ONLINE"
+    },
+    {
+      "label": "newsroom .......",
+      "status": "ONLINE"
+    }
+  ],
+  "companiesHeading": "// THE COMPANIES",
+  "companies": [
+    {
+      "site": "technologies",
+      "id": "FILE 01 / TECHNOLOGIES",
+      "title": "Lucid Era Technologies",
+      "text": "IT support, managed services, network build-outs, and digital security for businesses, families, nonprofits, churches, and committees."
+    },
+    {
+      "site": "strategies",
+      "id": "FILE 02 / STRATEGIES",
+      "title": "Lucid Era Strategies",
+      "text": "Polling, focus groups, voter data, and campaign strategy for progressive campaigns, committees, and issue groups."
+    },
+    {
+      "site": "newsroom",
+      "id": "FILE 03 / NEWSROOM",
+      "title": "Lucid Era Media",
+      "text": "Investigations and media. A progressive newsroom that publishes sourced, documented reporting and labels commentary as commentary."
+    }
+  ],
+  "separateHeading": "// HOW WE KEEP OUR WORK SEPARATE",
+  "separateBefore": "Each company keeps its own clients and its own work. Our newsroom's ",
+  "separateLink": "standards",
+  "separateAfter": " explain how we handle conflicts."
+}

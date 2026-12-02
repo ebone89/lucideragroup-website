@@ -1,0 +1,42 @@
+---
+permalink: /hq/about/index.html
+eleventyComputed:
+  title: "{{ data.hq.about.title }}"
+  description: "{{ data.hq.about.description }}"
+---
+{% set about = data.hq.about %}
+<section class="hero"><div class="wrap">
+  <img src="{{ '/assets/images/lucid-era-logo-main.png' | rel(siteUrl) }}" alt="Lucid Era Group logo" width="240" height="240">
+  <div>
+    <div class="kicker">{{ about.kicker }}</div>
+    <h1>{{ about.heading }} <em>{{ about.headingEm }}</em><span class="cursor"></span></h1>
+    <p>{{ about.intro }}</p>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap prose">
+  <h2>{{ about.whoHeading }}</h2>
+  <div class="rule" aria-hidden="true">{{ rule }}</div>
+  <p>{{ about.whoBefore }}<a href="mailto:ethan@lucideragroup.com">ethan@lucideragroup.com</a>{{ about.whoAfter }}</p>
+</div></section>
+
+<section class="sec"><div class="wrap prose">
+  <h2>{{ about.companiesHeading }}</h2>
+  <div class="rule" aria-hidden="true">{{ rule }}</div>
+  {% for company in about.companies %}
+  <div class="company">
+    <div class="id">{{ company.id }}</div>
+    <h3>{{ company.title }}</h3>
+    <p>{{ company.text }}</p>
+  </div>
+  {% endfor %}
+</div></section>
+
+<section class="sec" id="separate"><div class="wrap prose">
+  <h2>{{ about.separationHeading }}</h2>
+  <div class="rule" aria-hidden="true">{{ rule }}</div>
+  {% for paragraph in about.separation %}
+  <p>{{ paragraph }}</p>
+  {% endfor %}
+  <p><a href="{{ '/#companies' | rel(siteUrl) }}" class="go">{{ about.backLink }}</a></p>
+</div></section>
