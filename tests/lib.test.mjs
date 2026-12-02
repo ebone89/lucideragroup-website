@@ -1,0 +1,60 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { rel, isPublished, embedFor, readableDate, markdown } from "../src/_lib/lib.js";
+
+test("rel makes site-root paths relative to the page", () => {
+  assert.equal(rel("/investigations/", "/"), "investigations/");
+  assert.equal(rel("/", "/investigations/east-palatka/"), "../../");
+  assert.equal(rel("/assets/css/base.css", "/services/"), "../assets/css/base.css");
+  assert.equal(rel("/", "/"), "./");
+});
+
+test("rel leaves absolute URLs, mailto, and fragments unchanged", () => {
+  assert.equal(rel("https://lucideragroup.com", "/"), "https://lucideragroup.com");
+  assert.equal(rel("mailto:ethan@lucideragroup.com", "/x/"), "mailto:ethan@lucideragroup.com");
+  assert.equal(rel("#tips", "/"), "#tips");
+});
+
+test("rel with explicitIndex appends index.html to directory targets", () => {
+  assert.equal(rel("/investigations/", "/", { explicitIndex: true }), "investigations/index.html");
+  assert.equal(rel("/", "/a/", { explicitIndex: true }), "../index.html");
+});
+
+test("isPublished hides only explicit drafts", () => {
+  assert.equal(isPublished({ draft: true }), false);
+  assert.equal(isPublished({ draft: false }), true);
+  assert.equal(isPublished({}), true);
+});
+
+test("embedFor builds player URLs for supported podcast hosts", () => {
+  assert.deepEqual(embedFor("https://open.spotify.com/episode/4rOoJ6Egrf8K2IrywzwOMk"), {
+    provider: "spotify",
+    src: "https://open.spotify.com/embed/episode/4rOoJ6Egrf8K2IrywzwOMk",
+  });
+  const youtube = { provider: "youtube", src: "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" };
+  assert.deepEqual(embedFor("https://www.youtube.com/watch?v=dQw4w9WgXcQ"), youtube);
+  assert.deepEqual(embedFor("https://youtu.be/dQw4w9WgXcQ"), youtube);
+  assert.deepEqual(embedFor("https://podcasts.apple.com/us/podcast/show/id123?i=456"), {
+    provider: "apple",
+    src: "https://embed.podcasts.apple.com/us/podcast/show/id123?i=456",
+  });
+  assert.deepEqual(embedFor("https://www.buzzsprout.com/12345/67890"), {
+    provider: "buzzsprout",
+    src: "https://www.buzzsprout.com/12345/67890?client_source=small_player&iframe=true",
+  });
+});
+
+test("embedFor returns null for bad or unsupported URLs", () => {
+  for (const url of ["not a url", "", undefined, "https://example.com/ep1", "javascript:alert(1)"]) {
+    assert.equal(embedFor(url), null, String(url));
+  }
+});
+
+test("readableDate formats in UTC", () => {
+  assert.equal(readableDate("2026-04-29"), "April 29, 2026");
+});
+
+test("markdown renders formatting and escapes raw HTML", () => {
+  assert.match(markdown("**a**"), /<strong>a<\/strong>/);
+  assert.doesNotMatch(markdown("<script>x</script>"), /<script>/);
+});

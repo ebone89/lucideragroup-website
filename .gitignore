@@ -1,12 +1,13 @@
-# OS files
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# Editor temp files
 *.swp
 *.swo
 *~
 
-# Python bytecode from tools/
 __pycache__/
+
+node_modules/
+dist/
+dist-preview/

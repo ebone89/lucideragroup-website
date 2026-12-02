@@ -1,0 +1,10 @@
+{
+  "hubUrl": "https://lucideragroup.com",
+  "cms": { "repo": "ebone89/lucideragroup-website", "branch": "claude/keen-bell-emsl7a", "baseUrl": "" },
+  "sites": {
+    "hq":           { "hosts": ["lucideragroup.com", "www.lucideragroup.com"], "url": "https://lucideragroup.com" },
+    "technologies": { "hosts": [], "url": "" },
+    "strategies":   { "hosts": [], "url": "" },
+    "newsroom":     { "hosts": [], "url": "" }
+  }
+}
