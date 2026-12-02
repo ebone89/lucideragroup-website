@@ -29,6 +29,10 @@
   `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` and
   `Claude-Session: https://claude.ai/code/session_01Mz12oFmkstcunuEX8vLYfA`
 
+## Owner preview checkpoints
+
+The owner wants to review and tweak the design as work progresses. After Tasks 2, 3, 4, and 6 the controller runs `npm run build:preview`, republishes the owner's preview (claude.ai artifact `https://claude.ai/artifact/DXYHzwhXSv2eUwuj5tztHq`) from `dist-preview/`, and waits for the owner's tweaks before dispatching the next task. Tweaks are applied as a fix round on the task just finished.
+
 ## Review Focus
 
 1. **Draft entries:** an entry with `draft: true` must not produce a page and must not appear in any listing, card, or count. Pinned by `tests/lib.test.mjs` `isPublished` cases (Task 1) and the checker's `draft-leak` rule (Task 4).
@@ -66,6 +70,8 @@ tools/check_sites.py, tools/test_check_sites.py, tools/screenshot.js
 README.md
 ```
 
+Preview mode: with `LUCID_PREVIEW=1`, all internal links end in `index.html` and HQ cards and HQ-to-newsroom links use `../<site>/index.html`, so `dist-preview/` can be published as a static bundle (the owner's claude.ai preview) where directory URLs do not resolve. `dist-preview/` is git-ignored.
+
 Removed by the end: `sites/`, `design/`, `tools/sync_shared.py`, root `index.html`, `about.html`, `media.html`, `investigations.html`, `technologies.html`, `east-palatka-data-center.html`, root `assets/`.
 
 ### `sites.config.json` (shape, exact keys)
@@ -92,19 +98,19 @@ An empty `url` means "not live yet": HQ cards link to `/_preview/<site>/`. Any `
 **Files:**
 - Create: `package.json`, `eleventy.config.js`, `sites.config.json`, `src/_lib/lib.js`, `src/_shared/partials/head.njk`, `tests/lib.test.mjs`
 - Move: `design/base.css` to `src/_shared/base.css`, `design/logos/*` to `src/_shared/logos/`
-- Modify: `tools/check_sites.py`, `tools/test_check_sites.py`, `.gitignore` (add `node_modules/`, `dist/`)
+- Modify: `tools/check_sites.py`, `tools/test_check_sites.py`, `.gitignore` (add `node_modules/`, `dist/`, `dist-preview/`)
 - Delete: `tools/sync_shared.py`
 
 **Interfaces:**
 - Produces (`src/_lib/lib.js`, ESM, also registered as Eleventy filters of the same names):
-  - `rel(target: string, pageUrl: string) -> string`: `target` is a site-root path like `/investigations/` or `/assets/css/base.css`; returns the relative path from `pageUrl` (the page's site-root URL). Leaves absolute URLs, `mailto:`, and `#` fragments unchanged.
+  - `rel(target: string, pageUrl: string, opts?: {explicitIndex?: boolean}) -> string`: `target` is a site-root path like `/investigations/` or `/assets/css/base.css`; returns the relative path from `pageUrl` (the page's site-root URL). Leaves absolute URLs, `mailto:`, and `#` fragments unchanged. With `explicitIndex`, a target ending in `/` gets `index.html` appended. The Eleventy filter passes `explicitIndex: true` when the env var `LUCID_PREVIEW=1` is set.
   - `isPublished(data: object) -> boolean`: false when `data.draft === true`, else true.
   - `embedFor(url: string) -> { provider: "spotify"|"youtube"|"apple"|"buzzsprout", src: string } | null`
   - `readableDate(date: Date|string) -> string`: "April 29, 2026" format, UTC.
   - `markdown(text: string) -> string`: renders Markdown with a markdown-it instance created with `html: false, linkify: true`; the same instance is set as Eleventy's Markdown library.
 - Produces Eleventy data: `site` (key of the current site, from each `src/<site>/<site>.11tydata.js`), `config` (parsed `sites.config.json`), `data.<site>.<name>` (every `content/<site>/data/<name>.json`).
 - Produces Eleventy dirs: input `.`, output `dist`, includes `src/_shared/partials`, layouts per site via `layout: "<site>/_layouts/base.njk"` resolved from `src/`. Pages in `src/<site>/` get permalink `/<site>/<path>/index.html` on disk but `page.url`-equivalent site-root URL `/` + path, exposed as `siteUrl` (computed data) for use with `rel`.
-- Produces scripts: `npm run build` (eleventy), `npm test` (`node --test tests/` and `python3 -m unittest tools/test_check_sites.py`), `npm run check` (build, then `python3 tools/check_sites.py`).
+- Produces scripts: `npm run build` (eleventy), `npm run build:preview` (eleventy with `LUCID_PREVIEW=1`, output `dist-preview/`), `npm test` (`node --test tests/` and `python3 -m unittest tools/test_check_sites.py`), `npm run check` (build, then `python3 tools/check_sites.py`).
 
 - [ ] **Step 1: Write `tests/lib.test.mjs`** with `node:test` and `assert/strict`:
   - `rel('/investigations/', '/')` is `'investigations/'`; `rel('/', '/investigations/east-palatka/')` is `'../../'`; `rel('/assets/css/base.css', '/services/')` is `'../assets/css/base.css'`; `rel('https://lucideragroup.com', '/')` unchanged; `rel('mailto:ethan@lucideragroup.com', '/x/')` unchanged; `rel('#tips', '/')` unchanged; `rel('/', '/')` is `'./'`.
@@ -114,6 +120,7 @@ An empty `url` means "not live yet": HQ cards link to `/_preview/<site>/`. Any `
   - `embedFor('https://podcasts.apple.com/us/podcast/show/id123?i=456')` gives `{provider:'apple', src:'https://embed.podcasts.apple.com/us/podcast/show/id123?i=456'}`.
   - `embedFor('https://www.buzzsprout.com/12345/67890')` gives `{provider:'buzzsprout', src:'https://www.buzzsprout.com/12345/67890?client_source=small_player&iframe=true'}`.
   - `embedFor('not a url')`, `embedFor('')`, `embedFor(undefined)`, `embedFor('https://example.com/ep1')`, `embedFor('javascript:alert(1)')` all `null`.
+  - `rel('/investigations/', '/', {explicitIndex:true})` is `'investigations/index.html'`; `rel('/', '/a/', {explicitIndex:true})` is `'../index.html'`.
   - `readableDate('2026-04-29')` is `'April 29, 2026'`.
   - `markdown('**a**')` contains `<strong>a</strong>`; `markdown('<script>x</script>')` does not contain `<script>`.
 - [ ] **Step 2: Run, expect failure.** `node --test tests/` fails with module not found for `src/_lib/lib.js`.
