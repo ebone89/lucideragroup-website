@@ -1,0 +1,32 @@
+{
+  "title": "Lucid Era Strategies | Political Data, Polling and Strategy",
+  "description": "Lucid Era Strategies provides data analysis, polling, focus groups, voter targeting data, campaign strategy, and public-records research for progressive and Democratic campaigns and organizations.",
+  "kicker": "DATA, POLLING AND CAMPAIGN STRATEGY",
+  "headLead": "Lucid Era",
+  "headEm": "Strategies",
+  "intro": "Data analysis, polling, focus groups, voter targeting, and campaign strategy for progressive and Democratic campaigns and the organizations around them.",
+  "readoutCommand": "$ engagements --visibility",
+  "readout": [
+    {
+      "label": "client work",
+      "status": "CONFIDENTIAL"
+    },
+    {
+      "label": "sourcing",
+      "status": "DOCUMENTED"
+    }
+  ],
+  "servicesHeading": "// SERVICES",
+  "detailsLink": "details",
+  "serveHeading": "// WHO IT IS FOR",
+  "serve": [
+    "Progressive campaigns",
+    "Democratic campaigns",
+    "Party and political committees",
+    "Issue groups",
+    "Nonprofits"
+  ],
+  "ctaHeading": "// GET IN TOUCH",
+  "ctaText": "Tell us about the race, the issue, or the question you need answered. We will reply by email and suggest a next step. Client engagements are kept confidential.",
+  "ctaButton": "contact us"
+}

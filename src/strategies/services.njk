@@ -1,0 +1,31 @@
+---
+permalink: /strategies/services/index.html
+eleventyComputed:
+  title: "{{ data.strategies.services.title }}"
+  description: "{{ data.strategies.services.description }}"
+---
+{% from "dots.njk" import leader %}
+{% set page_data = data.strategies.services %}
+<section class="page-head"><div class="wrap">
+  <div class="kicker">{{ page_data.kicker }}</div>
+  <h1>{{ page_data.heading }}</h1>
+  <p>{{ page_data.intro }}</p>
+</div></section>
+
+<section class="svc-body"><div class="wrap">
+  {% for item in page_data.items %}
+  <section id="{{ item.id }}">
+    <div class="id">DOSSIER {% if loop.index < 10 %}0{% endif %}{{ loop.index }}</div>
+    <h2>{{ item.title }}</h2>
+    {{ (item.short + " " + item.body) | markdown | safe }}
+    <div class="ro"><div>{{ item.command }}</div>{% for row in item.readout %}{{ leader(row.label, 16) }} <b>{{ row.value }}</b>{% if not loop.last %}<br>{% endif %}{% endfor %}</div>
+  </section>
+  {% endfor %}
+</div></section>
+
+<section class="sec cta" id="contact"><div class="wrap">
+  <h2>{{ page_data.ctaHeading }}</h2>
+  <div class="rule" aria-hidden="true">{{ rule }}</div>
+  <p>{{ page_data.ctaText }}</p>
+  <a class="btn" href="{{ '/contact/' | rel(siteUrl) }}">&gt; {{ page_data.ctaButton }}_</a>
+</div></section>

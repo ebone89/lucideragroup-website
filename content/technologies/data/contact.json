@@ -1,0 +1,19 @@
+{
+  "title": "Contact | Lucid Era Technologies",
+  "description": "Email Lucid Era Technologies for IT support and security. Serving Putnam County and Northeast Florida, with remote work available.",
+  "kicker": "CONTACT",
+  "heading": "Contact Lucid Era Technologies",
+  "intro": "Email is the best way to reach us. We read every message and reply with a next step.",
+  "emailHeading": "Email",
+  "includeHeading": "What to include in a first message",
+  "include": [
+    "Who you are and whether this is for a business, a household, a nonprofit, a church, or a committee.",
+    "What is happening, in your own words, and when it started.",
+    "The equipment or services involved, such as the computers, network, website, or accounts.",
+    "What you would like to have working when we are done, and any deadline.",
+    "The best way and time to reach you."
+  ],
+  "includeNote": "Please do not send passwords or other sensitive details in the first message.",
+  "areaHeading": "Service area",
+  "area": "We work on site in Putnam County and across Northeast Florida. Remote work is available for many services, so distance is rarely a barrier."
+}

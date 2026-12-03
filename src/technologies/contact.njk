@@ -1,0 +1,28 @@
+---
+permalink: /technologies/contact/index.html
+eleventyComputed:
+  title: "{{ data.technologies.contact.title }}"
+  description: "{{ data.technologies.contact.description }}"
+---
+{% set page_data = data.technologies.contact %}
+<section class="page-head"><div class="wrap">
+  <div class="kicker">{{ page_data.kicker }}</div>
+  <h1>{{ page_data.heading }}</h1>
+  <p>{{ page_data.intro }}</p>
+</div></section>
+
+<section class="contact-body"><div class="wrap prose">
+  <h2>{{ page_data.emailHeading }}</h2>
+  <p><a href="mailto:ethan@lucideragroup.com">ethan@lucideragroup.com</a></p>
+
+  <h2>{{ page_data.includeHeading }}</h2>
+  <ul>
+    {% for line in page_data.include %}
+    <li>{{ line }}</li>
+    {% endfor %}
+  </ul>
+  <p>{{ page_data.includeNote }}</p>
+
+  <h2>{{ page_data.areaHeading }}</h2>
+  <p>{{ page_data.area }}</p>
+</div></section>

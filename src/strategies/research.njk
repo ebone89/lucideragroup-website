@@ -1,0 +1,28 @@
+---
+permalink: /strategies/research/index.html
+eleventyComputed:
+  title: "{{ data.strategies.research.title }}"
+  description: "{{ data.strategies.research.description }}"
+---
+{% set page_data = data.strategies.research %}
+<section class="page-head"><div class="wrap">
+  <div class="kicker">{{ page_data.kicker }}</div>
+  <h1>{{ page_data.heading }}</h1>
+  <p>{{ page_data.intro }}</p>
+</div></section>
+
+<section class="contact-body"><div class="wrap">
+  {% if collections.research.length %}
+  <ul class="research-list">
+    {% for entry in collections.research %}
+    <li>
+      <div class="id">{{ entry.data.type }}{% if entry.data.date %} / {{ entry.data.date | readableDate }}{% endif %}</div>
+      <h2><a href="{{ ('/research/' + entry.fileSlug + '/') | rel(siteUrl) }}">{{ entry.data.title }}</a></h2>
+      {% if entry.data.summary %}<p>{{ entry.data.summary }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">{{ page_data.emptyText }}</p>
+  {% endif %}
+</div></section>

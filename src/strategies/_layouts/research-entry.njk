@@ -1,0 +1,15 @@
+---
+layout: strategies/_layouts/base.njk
+---
+{% set page_data = data.strategies.research %}
+<section class="page-head"><div class="wrap">
+  <div class="kicker">{{ type }}{% if date %} / {{ date | readableDate }}{% endif %}</div>
+  <h1>{{ title }}</h1>
+  {% if summary %}<p>{{ summary }}</p>{% endif %}
+</div></section>
+
+<section class="contact-body"><div class="wrap prose">
+  {{ content | safe }}
+  {% if pdf %}<p><a class="btn" href="{{ pdf | rel(siteUrl) }}">&gt; {{ page_data.pdfLink }}_</a></p>{% endif %}
+  <p><a class="go" href="{{ '/research/' | rel(siteUrl) }}">&gt; {{ page_data.backLink }}_</a></p>
+</div></section>

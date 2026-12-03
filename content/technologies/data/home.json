@@ -1,0 +1,32 @@
+{
+  "title": "Lucid Era Technologies | IT Support and Digital Security",
+  "description": "Lucid Era Technologies provides IT support, managed services, networks, websites, and digital security in Putnam County and Northeast Florida.",
+  "kicker": "PUTNAM COUNTY AND NORTHEAST FLORIDA",
+  "headLead": "Lucid Era",
+  "headEm": "Technologies",
+  "intro": "IT support, managed services, network build-outs, and digital security. Clear advice, honest work, and systems that keep running.",
+  "readoutCommand": "$ uptime --service",
+  "readout": [
+    {
+      "label": "on site",
+      "status": "YES"
+    },
+    {
+      "label": "remote",
+      "status": "YES"
+    }
+  ],
+  "servicesHeading": "// SERVICES",
+  "treeRoot": "/services",
+  "serveHeading": "// WHO WE SERVE",
+  "serve": [
+    "Small businesses",
+    "Individuals and families",
+    "Nonprofits",
+    "Churches and faith organizations",
+    "Political committees and campaigns"
+  ],
+  "ctaHeading": "// GET IN TOUCH",
+  "ctaText": "Tell us what you are working with and what is not working. We will reply by email and suggest a next step.",
+  "ctaButton": "contact us"
+}

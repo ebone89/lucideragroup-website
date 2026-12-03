@@ -36,6 +36,9 @@ export default function (eleventyConfig) {
 
   for (const site of siteKeys) {
     eleventyConfig.addPassthroughCopy({ [`src/${site}/assets`]: `${site}/assets` });
+    if (fs.existsSync(`content/${site}/uploads`)) {
+      eleventyConfig.addPassthroughCopy({ [`content/${site}/uploads`]: `${site}/uploads` });
+    }
   }
   // Passthrough copy keeps one destination per source, so the shared files are copied by hand.
   eleventyConfig.on("eleventy.after", ({ directories }) => {
@@ -57,6 +60,11 @@ export default function (eleventyConfig) {
       return data.site && typeof url === "string" && url.startsWith(prefix) ? url.slice(prefix.length - 1) : url;
     },
   });
+
+  eleventyConfig.addCollection("research", (api) =>
+    api.getFilteredByGlob("content/strategies/research/*.md")
+      .filter((item) => isPublished(item.data))
+      .sort((a, b) => b.date - a.date));
 
   const explicitIndex = process.env.LUCID_PREVIEW === "1";
   eleventyConfig.addFilter("rel", (target, pageUrl) => rel(target, pageUrl, { explicitIndex }));

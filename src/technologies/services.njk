@@ -1,0 +1,33 @@
+---
+permalink: /technologies/services/index.html
+eleventyComputed:
+  title: "{{ data.technologies.services.title }}"
+  description: "{{ data.technologies.services.description }}"
+---
+{% set page_data = data.technologies.services %}
+<section class="page-head"><div class="wrap">
+  <div class="kicker">{{ page_data.kicker }}</div>
+  <h1>{{ page_data.heading }}</h1>
+  <p>{{ page_data.intro }}</p>
+</div></section>
+
+<div class="wrap svc-layout">
+<nav aria-label="Services index">
+<ul class="tree compact">
+  <li class="root">{{ page_data.treeRoot }}</li>
+  {% for item in page_data.items %}
+  <li><span class="g">{% if loop.last %}└──{% else %}├──{% endif %}</span><a href="{{ ('/services/#' + item.id) | rel(siteUrl) }}">/{{ item.id }}</a></li>
+  {% endfor %}
+</ul>
+</nav>
+<div class="svc-body">
+  {% for item in page_data.items %}
+  <section id="{{ item.id }}">
+    <div class="id">SERVICE {% if loop.index < 10 %}0{% endif %}{{ loop.index }} / /{{ item.id | upper }}</div>
+    <h2>{{ item.title }}</h2>
+    {{ (item.short + "\n\n" + item.body) | markdown | safe }}
+  </section>
+  {% endfor %}
+  <a class="btn" href="{{ '/contact/' | rel(siteUrl) }}">&gt; {{ page_data.ctaButton }}_</a>
+</div>
+</div>

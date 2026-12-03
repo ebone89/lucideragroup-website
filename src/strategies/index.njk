@@ -1,0 +1,50 @@
+---
+permalink: /strategies/index.html
+eleventyComputed:
+  title: "{{ data.strategies.home.title }}"
+  description: "{{ data.strategies.home.description }}"
+---
+{% from "dots.njk" import leader %}
+{% set home = data.strategies.home %}
+<section class="hero"><div class="wrap">
+  <img src="{{ '/assets/images/lucid-era-logo-main.png' | rel(siteUrl) }}" alt="Lucid Era logo" width="240" height="240">
+  <div>
+    <div class="kicker">{{ home.kicker }}</div>
+    <h1>{{ home.headLead }} <em>{{ home.headEm }}</em><span class="cursor"></span></h1>
+    <p>{{ home.intro }}</p>
+    <div class="readout"><div>{{ home.readoutCommand }}</div>{% for line in home.readout %}{{ leader(line.label, 17) }} <b>{{ line.status }}</b>{% if not loop.last %}<br>{% endif %}{% endfor %}</div>
+  </div>
+</div></section>
+
+<section class="sec" id="services"><div class="wrap">
+  <h2>{{ home.servicesHeading }}</h2>
+  <div class="rule" aria-hidden="true">{{ rule }}</div>
+  <div class="dossiers">
+  {% for item in data.strategies.services.items %}
+  <article class="dossier">
+    <div class="id">DOSSIER {% if loop.index < 10 %}0{% endif %}{{ loop.index }}</div>
+    <h3>{{ item.title }}</h3>
+    <p>{{ item.short }}</p>
+    <div class="ro">{% for row in item.readout %}{{ leader(row.label, 16) }} <b>{{ row.value }}</b>{% if not loop.last %}<br>{% endif %}{% endfor %}</div>
+    <a class="go" href="{{ ('/services/#' + item.id) | rel(siteUrl) }}">&gt; {{ home.detailsLink }}_</a>
+  </article>
+  {% endfor %}
+  </div>
+</div></section>
+
+<section class="sec" id="serve"><div class="wrap">
+  <h2>{{ home.serveHeading }}</h2>
+  <div class="rule" aria-hidden="true">{{ rule }}</div>
+  <ul class="serve">
+    {% for who in home.serve %}
+    <li>{{ who }}</li>
+    {% endfor %}
+  </ul>
+</div></section>
+
+<section class="sec cta" id="contact"><div class="wrap">
+  <h2>{{ home.ctaHeading }}</h2>
+  <div class="rule" aria-hidden="true">{{ rule }}</div>
+  <p>{{ home.ctaText }}</p>
+  <a class="btn" href="{{ '/contact/' | rel(siteUrl) }}">&gt; {{ home.ctaButton }}_</a>
+</div></section>

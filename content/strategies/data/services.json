@@ -1,0 +1,114 @@
+{
+  "title": "Services | Lucid Era Strategies",
+  "description": "The six services of Lucid Era Strategies: data analysis, polling, focus groups, voter file targeting, campaign strategy, and public-records research.",
+  "kicker": "SERVICES",
+  "heading": "What we do",
+  "intro": "Six services for campaigns, committees, issue groups, and nonprofits. Use one or combine them.",
+  "ctaHeading": "// GET IN TOUCH",
+  "ctaText": "Not sure which service fits? Send a short note and we will help you scope it.",
+  "ctaButton": "contact us",
+  "items": [
+    {
+      "id": "data",
+      "title": "Data analysis and visualization",
+      "short": "We turn campaign, survey, and public data into clear findings and charts that a candidate, a board, or a volunteer team can act on.",
+      "body": "You get the analysis and the plain-language explanation of what it means.",
+      "command": "$ ls --deliverables",
+      "readout": [
+        {
+          "label": "analysis",
+          "value": "yes"
+        },
+        {
+          "label": "charts",
+          "value": "yes"
+        }
+      ]
+    },
+    {
+      "id": "polling",
+      "title": "Surveys and polling",
+      "short": "Survey design, fielding, and analysis for campaigns, committees, and issue groups.",
+      "body": "We write neutral questions, plan the sample, and report results with the margin of error stated.",
+      "command": "$ survey --status",
+      "readout": [
+        {
+          "label": "design",
+          "value": "yes"
+        },
+        {
+          "label": "analysis",
+          "value": "yes"
+        }
+      ]
+    },
+    {
+      "id": "focus-groups",
+      "title": "Focus groups",
+      "short": "Moderated discussions that show how voters talk about a candidate, a message, or an issue.",
+      "body": "We recruit, moderate, and summarize what we heard, with quotes and themes.",
+      "command": "$ session --mode=moderated",
+      "readout": [
+        {
+          "label": "recruit",
+          "value": "yes"
+        },
+        {
+          "label": "summary",
+          "value": "yes"
+        }
+      ]
+    },
+    {
+      "id": "voter-data",
+      "title": "Voter file and targeting data",
+      "short": "Work with voter files and public election data to build universes for persuasion, turnout, and outreach.",
+      "body": "We clean and organize the data, and help you decide who to contact and in what order.",
+      "command": "$ universe --build",
+      "readout": [
+        {
+          "label": "voter files",
+          "value": "yes"
+        },
+        {
+          "label": "public data",
+          "value": "yes"
+        }
+      ]
+    },
+    {
+      "id": "strategy",
+      "title": "Campaign strategy and political consulting",
+      "short": "Plans for progressive and Democratic campaigns, committees, issue groups, and nonprofits.",
+      "body": "We help set goals, build a path to a win, and match the budget and calendar to the work.",
+      "command": "$ plan --horizon=cycle",
+      "readout": [
+        {
+          "label": "goals",
+          "value": "yes"
+        },
+        {
+          "label": "calendar",
+          "value": "yes"
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "Opposition and background research",
+      "short": "Research built on public records, with every finding tied to a documented source.",
+      "body": "Court filings, filings with election and ethics offices, news archives, and other public material. You get a sourced file, not rumor.",
+      "command": "$ research --sources=public",
+      "readout": [
+        {
+          "label": "records",
+          "value": "public"
+        },
+        {
+          "label": "sourcing",
+          "value": "documented"
+        }
+      ]
+    }
+  ]
+}
