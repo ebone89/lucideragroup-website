@@ -1,8 +1,5 @@
 :root{--accent:#36A03E}
 
-.card{display:flex;flex-direction:column}
-.card .go{margin-top:auto}
-
 .service{margin-bottom:2em}
 .service .id{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:.1em}
 

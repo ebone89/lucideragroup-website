@@ -56,7 +56,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;background:rep
 
 /* Cards: dark panels, top border takes the site accent */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{display:block;background:linear-gradient(180deg,var(--slate) 0%,#173033 100%);border:1px solid var(--slate-2);border-top:3px solid var(--accent);padding:22px;position:relative;transition:border-color .15s,transform .15s}
+.card{display:flex;flex-direction:column;background:linear-gradient(180deg,var(--slate) 0%,#173033 100%);border:1px solid var(--slate-2);border-top:3px solid var(--accent);padding:22px;position:relative;transition:border-color .15s,transform .15s}
+.dossier{display:flex;flex-direction:column}
+.card .go,.dossier .go{margin-top:auto}
 .card:hover{border-color:var(--green);border-top-color:var(--accent);transform:translateY(-2px)}
 .card .id{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:.1em}
 .card h3{font-family:'IBM Plex Mono',monospace;color:#fff;font-size:18px;margin:8px 0 10px}
