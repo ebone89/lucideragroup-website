@@ -1,24 +1,24 @@
 {
   "title": "About Lucid Era Group | Headquarters",
-  "description": "About Lucid Era Group: who runs it, what each company does, and the policy that keeps the newsroom separate from client work.",
+  "description": "About Lucid Era Group: who runs it, what each service does, and the policy that keeps the newsroom separate from client work.",
   "kicker": "ABOUT THE GROUP",
-  "heading": "Three companies, one",
+  "heading": "Three services, one",
   "headingEm": "standard",
-  "intro": "Lucid Era Group is based in Palatka, Florida. It holds three independent companies under one name.",
+  "intro": "Lucid Era Group is based in Palatka, Florida. It offers three independent services under one name.",
   "whoHeading": "// WHO RUNS IT",
-  "whoBefore": "Lucid Era Group is run by Ethan Bradley in Palatka, Florida. He runs the group and each of its three companies. The same email reaches all of them: ",
+  "whoBefore": "Lucid Era Group is run by Ethan Bradley in Palatka, Florida. He runs the group and each of its three services. The same email reaches all of them: ",
   "whoAfter": ".",
-  "companiesHeading": "// WHAT EACH COMPANY DOES",
-  "companies": [
+  "servicesHeading": "// WHAT EACH SERVICE DOES",
+  "services": [
     {
       "id": "FILE 01 / TECHNOLOGIES",
       "title": "Lucid Era Technologies",
-      "text": "Lucid Era Technologies is an IT company. It handles consulting, repair, managed IT, network build-outs, websites and hosting, and digital security. It serves small businesses, families, nonprofits, churches, and political committees, and it works the same way for all of them."
+      "text": "Lucid Era Technologies provides IT services. It handles consulting, repair, managed IT, network build-outs, websites and hosting, and digital security. It serves small businesses, families, nonprofits, churches, and political committees, and it works the same way for all of them."
     },
     {
       "id": "FILE 02 / STRATEGIES",
       "title": "Lucid Era Strategies",
-      "text": "Lucid Era Strategies is a political consulting and research company. It offers data analysis, surveys and polling, focus groups, voter file data, campaign strategy, and public records research. It serves progressive campaigns, committees, issue groups, and nonprofits. Its client work is confidential."
+      "text": "Lucid Era Strategies provides political consulting and research. It offers data analysis, surveys and polling, focus groups, voter file data, campaign strategy, and public records research. It serves progressive campaigns, committees, issue groups, and nonprofits. Its client work is confidential."
     },
     {
       "id": "FILE 03 / NEWSROOM",
@@ -28,8 +28,8 @@
   ],
   "separationHeading": "// THE SEPARATION POLICY",
   "separation": [
-    "The companies share an owner. They keep separate client files, and client work never shapes editorial decisions.",
-    "Lucid Era Media does not report on anyone who is a client of Lucid Era Group, including clients of Lucid Era Technologies and Lucid Era Strategies. That covers anyone the group works with directly as a client, in any company. Where any connection to a subject exists, we disclose it."
+    "All three services share an owner. They keep separate client files, and client work never shapes editorial decisions.",
+    "Lucid Era Media does not report on anyone who is a client of Lucid Era Group, including clients of Lucid Era Technologies and Lucid Era Strategies. That covers anyone the group works with directly as a client, in any of its services. Where any connection to a subject exists, we disclose it."
   ],
   "backLink": "> back to services_"
 }

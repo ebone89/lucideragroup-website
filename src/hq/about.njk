@@ -21,13 +21,13 @@ eleventyComputed:
 </div></section>
 
 <section class="sec"><div class="wrap prose">
-  <h2>{{ about.companiesHeading }}</h2>
+  <h2>{{ about.servicesHeading }}</h2>
   <div class="rule" aria-hidden="true">{{ rule }}</div>
-  {% for company in about.companies %}
-  <div class="company">
-    <div class="id">{{ company.id }}</div>
-    <h3>{{ company.title }}</h3>
-    <p>{{ company.text }}</p>
+  {% for service in about.services %}
+  <div class="service">
+    <div class="id">{{ service.id }}</div>
+    <h3>{{ service.title }}</h3>
+    <p>{{ service.text }}</p>
   </div>
   {% endfor %}
 </div></section>

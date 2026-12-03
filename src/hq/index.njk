@@ -22,7 +22,7 @@ eleventyComputed:
   <h2>{{ home.servicesHeading }}</h2>
   <div class="rule" aria-hidden="true">{{ rule }}</div>
   <div class="grid">
-    {% for card in home.companies %}
+    {% for card in home.services %}
     <a class="card" href="{{ siteLinks[card.site] }}"><div class="id">{{ card.id }}</div><h3>{{ card.title }}</h3><p>{{ card.text }}</p><span class="go">&gt; visit site_</span></a>
     {% endfor %}
   </div>

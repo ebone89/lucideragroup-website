@@ -1,6 +1,6 @@
 {
   "title": "Lucid Era Group | Headquarters",
-  "description": "Lucid Era Group is the Palatka, Florida umbrella for three independent companies: Lucid Era Technologies, Lucid Era Strategies, and Lucid Era Media.",
+  "description": "Lucid Era Group is the Palatka, Florida home of three services: Lucid Era Technologies, Lucid Era Strategies, and Lucid Era Media.",
   "kicker": "PALATKA, FLORIDA",
   "headline": [
     {
@@ -32,7 +32,7 @@
     }
   ],
   "servicesHeading": "// SERVICES",
-  "companies": [
+  "services": [
     {
       "site": "technologies",
       "id": "FILE 01 / TECHNOLOGIES",
@@ -53,7 +53,7 @@
     }
   ],
   "separateHeading": "// HOW WE KEEP OUR WORK SEPARATE",
-  "separateBefore": "Each company keeps its own clients and its own work. Our newsroom's ",
+  "separateBefore": "Each service keeps its own clients and its own work. Our newsroom's ",
   "separateLink": "standards",
   "separateAfter": " explain how we handle conflicts."
 }
