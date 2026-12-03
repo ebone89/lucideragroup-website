@@ -9,9 +9,12 @@ eleventyComputed:
   <img src="{{ '/assets/images/lucid-era-logo-main.png' | rel(siteUrl) }}" alt="Lucid Era Group logo" width="240" height="240">
   <div>
     <div class="kicker">{{ home.kicker }}</div>
-    <h1>{{ home.heading }} <em>{{ home.headingEm }}</em><span class="cursor"></span></h1>
-    {% for line in home.tagline %}<p>{{ line }}</p>
-    {% endfor %}    <div class="readout"><div>{{ home.readoutCommand }}</div>{% for line in home.readout %}{{ line.label }} <b>{{ line.status }}</b>{% if not loop.last %}<br>{% endif %}{% endfor %}</div>
+    <h1>
+      {%- for line in home.headline -%}
+      <span class="line">{{ line.lead }} <em>{{ line.em }}</em>{% if loop.last %}<span class="cursor"></span>{% endif %}</span>
+      {%- endfor -%}
+    </h1>
+    <div class="readout"><div>{{ home.readoutCommand }}</div>{% for line in home.readout %}{{ line.label }} <b>{{ line.status }}</b>{% if not loop.last %}<br>{% endif %}{% endfor %}</div>
   </div>
 </div></section>
 
