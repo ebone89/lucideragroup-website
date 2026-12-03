@@ -10,8 +10,8 @@ eleventyComputed:
   <div>
     <div class="kicker">{{ home.kicker }}</div>
     <h1>{{ home.heading }} <em>{{ home.headingEm }}</em><span class="cursor"></span></h1>
-    <p>{{ home.intro }}</p>
-    <div class="readout"><div>{{ home.readoutCommand }}</div>{% for line in home.readout %}{{ line.label }} <b>{{ line.status }}</b>{% if not loop.last %}<br>{% endif %}{% endfor %}</div>
+    {% for line in home.tagline %}<p>{{ line }}</p>
+    {% endfor %}    <div class="readout"><div>{{ home.readoutCommand }}</div>{% for line in home.readout %}{{ line.label }} <b>{{ line.status }}</b>{% if not loop.last %}<br>{% endif %}{% endfor %}</div>
   </div>
 </div></section>
 

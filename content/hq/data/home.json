@@ -4,7 +4,11 @@
   "kicker": "PALATKA, FLORIDA",
   "heading": "Technology, strategy, and the",
   "headingEm": "truth",
-  "intro": "Lucid Era Group is the umbrella for three independent companies. Each one keeps its own clients, its own work, and its own door.",
+  "tagline": [
+    "IT support and consultations.",
+    "Research and strategic planning.",
+    "News coverage focused on reporting the truth."
+  ],
   "readoutCommand": "$ status --all",
   "readout": [
     {
