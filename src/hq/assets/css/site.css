@@ -5,5 +5,8 @@
 .company{margin-bottom:2em}
 .company .id{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:.1em}
 
-.hero h1{font-size:clamp(18px,2vw,26px);overflow-wrap:normal}
+.hero h1{font-size:clamp(22px,2.27vw,29px);line-height:1.3;overflow-wrap:normal}
 .hero h1 .line{display:block}
+.hero h1 .line + .line{margin-top:.15em}
+
+@media (min-width:681px){.hero .wrap{grid-template-columns:220px 1fr;gap:28px}}
