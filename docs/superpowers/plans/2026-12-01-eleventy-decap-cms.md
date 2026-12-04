@@ -21,7 +21,7 @@
 - `ethan@lucideragroup.com` is the only email. Signal `ecb.77` only on the newsroom. "Ethan Bradley" only on HQ and newsroom.
 - No em dashes (U+2014), en dashes (U+2013), or their HTML entities in any tracked file.
 - No "FBI", agency seals, or insignia. No A.C.T. League. Technologies copy stays nonpartisan.
-- Client firewall sentence, verbatim, hard-coded in the newsroom Standards layout (not CMS-editable): "Lucid Era Media does not report on anyone who is a client of Lucid Era Group, including clients of Lucid Era Technologies and Lucid Era Strategies. Where any connection to a subject exists, we disclose it."
+- Client firewall statement (owner revision 2026-12-04), verbatim, hard-coded in the newsroom Standards layout (not CMS-editable): "Lucid Era Media does not report on current clients of Lucid Era Group, or on former clients who are not public figures. We may report on public figures we have worked for in the past, and when we do, we disclose that relationship. Information gathered through Lucid Era Technologies or Lucid Era Strategies is never used in our reporting." It appears only on the newsroom Standards page; Headquarters carries the group standards on its Mission and Standards page.
 - Comment standard (spec "Comment standard"): a comment only states a non-obvious reason, constraint, or warning, one line where possible. No narration, no history, no banners or divider lines (`──`, `===`, `---` runs inside comments), no labels restating the code. Built HTML contains no `<!-- -->` comments. Use Nunjucks `{# #}` only where a template boundary is unclear.
 - Accents unchanged: hq and technologies `#36A03E`, strategies `#D8C08A`, newsroom `#A3322A`.
 - Secrets `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` are never written to any file.
