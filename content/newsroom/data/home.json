@@ -1,11 +1,11 @@
 {
-  "title": "Lucid Era Media | Investigations and Commentary from Putnam County",
+  "title": "Lucid Era Media | Investigations and Commentary",
   "description": "Lucid Era Media: clear, independent reporting on the people, policies, and events that shape our world. Headquartered in Palatka, Florida.",
   "kicker": "HEADQUARTERED IN PALATKA, FLORIDA",
   "headLead": "Clear, independent reporting on the people, policies, and events that shape our",
   "headEm": "world",
   "headTail": "",
-  "intro": "Lucid Era Media investigates local power, public spending, and the systems that shape people's lives. Our reporting is sourced from public records and documented methodology. Our commentary is labeled as commentary.",
+  "intro": "Lucid Era Media investigates power, public spending, and the systems that shape people's lives. Our reporting is sourced from public records and documented methodology. Our commentary is labeled as commentary.",
   "readoutCommand": "$ status --newsroom",
   "readout": [
     { "label": "investigations", "status": "ACTIVE" },
