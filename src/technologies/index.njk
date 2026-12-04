@@ -19,7 +19,6 @@ eleventyComputed:
 
 <section class="sec" id="services"><div class="wrap">
   <h2>{{ home.servicesHeading }}</h2>
-  <div class="rule" aria-hidden="true">{{ rule }}</div>
 <ul class="tree" aria-label="Services">
   <li class="root">{{ home.treeRoot }}</li>
   {% for item in items %}
@@ -32,7 +31,6 @@ eleventyComputed:
 
 <section class="sec" id="serve"><div class="wrap">
   <h2>{{ home.serveHeading }}</h2>
-  <div class="rule" aria-hidden="true">{{ rule }}</div>
   <ul class="serve">
     {% for who in home.serve %}
     <li>{{ who }}</li>
@@ -42,7 +40,6 @@ eleventyComputed:
 
 <section class="sec cta" id="contact"><div class="wrap">
   <h2>{{ home.ctaHeading }}</h2>
-  <div class="rule" aria-hidden="true">{{ rule }}</div>
   <p>{{ home.ctaText }}</p>
   <a class="btn" href="{{ '/contact/' | rel(siteUrl) }}">&gt; {{ home.ctaButton }}_</a>
 </div></section>

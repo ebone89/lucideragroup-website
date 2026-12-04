@@ -16,7 +16,6 @@ eleventyComputed:
 {% for section in page_data.sections %}
 <section class="sec" id="{{ section.heading | slugify }}"><div class="wrap">
   <h2>// {{ section.heading }}</h2>
-  <div class="rule" aria-hidden="true">{{ rule }}</div>
   {% if section.body %}
   <div class="body-text">
     {{ section.body | markdown | relHtml(siteUrl) | safe }}
@@ -34,7 +33,6 @@ eleventyComputed:
 
 <section class="sec" id="firewall"><div class="wrap">
   <h2>// THE CLIENT FIREWALL</h2>
-  <div class="rule" aria-hidden="true">{{ rule }}</div>
   <div class="memo"><strong>MEMO: FIREWALL</strong>Lucid Era Media does not report on current clients of Lucid Era Group, or on former clients who are not public figures. We may report on public figures we have worked for in the past, and when we do, we disclose that relationship. Information gathered through Lucid Era Technologies or Lucid Era Strategies is never used in our reporting.</div>
   {% if page_data.firewallNote %}
   <div class="body-text" style="margin-top:22px">
@@ -45,10 +43,9 @@ eleventyComputed:
 
 <section class="sec" id="who"><div class="wrap">
   <h2>// {{ page_data.whoHeading }}</h2>
-  <div class="rule" aria-hidden="true">{{ rule }}</div>
   <div class="body-text">
     {{ page_data.who | markdown | relHtml(siteUrl) | safe }}
   </div>
 </div></section>
 
-{{ tips("contact", page_data.contactHeading, page_data.contactIntro, data.newsroom.home.tips, rule) }}
+{{ tips("contact", page_data.contactHeading, page_data.contactIntro, data.newsroom.home.tips) }}

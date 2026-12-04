@@ -19,7 +19,6 @@ eleventyComputed:
 
 <section class="sec" id="latest"><div class="wrap">
   <h2>// {{ home.latestHeading }}</h2>
-  <div class="rule" aria-hidden="true">{{ rule }}</div>
   {% if collections.investigations.length %}
   {{ caseFolder(collections.investigations[0], data.newsroom.investigations.openLink, siteUrl) }}
   {% else %}
@@ -29,7 +28,6 @@ eleventyComputed:
 
 <section class="sec" id="media"><div class="wrap">
   <h2>// {{ home.mediaHeading }}</h2>
-  <div class="rule" aria-hidden="true">{{ rule }}</div>
   <div class="grid">
     {% for card in home.mediaCards %}
     <a class="card" href="{{ card.href | rel(siteUrl) }}"><div class="id">{{ card.id }}</div><h3>{{ card.title }}</h3><p>{{ card.text }}</p><span class="go">&gt; {{ card.link }}_</span></a>
@@ -37,4 +35,4 @@ eleventyComputed:
   </div>
 </div></section>
 
-{{ tips("tips", home.tipsHeading, home.tipsIntro, home.tips, rule) }}
+{{ tips("tips", home.tipsHeading, home.tipsIntro, home.tips) }}

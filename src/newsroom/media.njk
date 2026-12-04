@@ -15,7 +15,6 @@ eleventyComputed:
 {% if collections.episodes.length %}
 <section class="sec" id="episodes"><div class="wrap">
   <h2>// {{ page_data.episodesHeading }}</h2>
-  <div class="rule" aria-hidden="true">{{ rule }}</div>
   <div class="grid">
     {% for entry in collections.episodes %}
     <a class="card" href="{{ ('/media/episodes/' + entry.fileSlug + '/') | rel(siteUrl) }}"><div class="id">EPISODE {% if entry.data.episode < 10 %}0{% endif %}{{ entry.data.episode }}{% if entry.data.date %} / {{ entry.data.date | readableDate | upper }}{% endif %}</div><h3>{{ entry.data.title }}</h3><span class="go">&gt; {{ page_data.episodeLink }}_</span></a>
@@ -25,7 +24,6 @@ eleventyComputed:
 {% else %}
 <section class="sec" id="status"><div class="wrap">
   <h2>// {{ page_data.statusHeading }}</h2>
-  <div class="rule" aria-hidden="true">{{ rule }}</div>
   <div class="status"><div>{{ page_data.statusCommand }}</div>{% for row in page_data.status %}{{ leader(row.label, 17) }} <b>{{ row.value }}</b>{% if not loop.last %}<br>{% endif %}{% endfor %}</div>
   <p style="margin-top:18px;max-width:640px">{{ page_data.statusNote }}</p>
 </div></section>
@@ -33,7 +31,6 @@ eleventyComputed:
 
 <section class="sec" id="show"><div class="wrap">
   <h2>// {{ page_data.showHeading }}</h2>
-  <div class="rule" aria-hidden="true">{{ rule }}</div>
   <div class="grid">
     {% for segment in page_data.segments %}
     <div class="panel"><div class="id">SEGMENT {% if loop.index < 10 %}0{% endif %}{{ loop.index }}</div><h3>{{ segment.title }}</h3><p>{{ segment.text }}</p></div>
@@ -43,13 +40,11 @@ eleventyComputed:
 
 <section class="sec" id="labels"><div class="wrap">
   <h2>// {{ page_data.labelsHeading }}</h2>
-  <div class="rule" aria-hidden="true">{{ rule }}</div>
   <div class="memo md-go"><strong>{{ page_data.labelsMemoLabel }}</strong>{{ page_data.labelsMemo | markdown | relHtml(siteUrl) | safe }}</div>
 </div></section>
 
 <section class="sec" id="contact"><div class="wrap">
   <h2>// {{ page_data.contactHeading }}</h2>
-  <div class="rule" aria-hidden="true">{{ rule }}</div>
   <div class="cta">
     <p>{{ page_data.contactText }}</p>
     <a class="btn" href="mailto:ethan@lucideragroup.com?subject=Lucid%20Era%20Media%20show">&gt; {{ page_data.contactButton }}_</a>

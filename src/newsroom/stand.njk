@@ -15,7 +15,6 @@ eleventyComputed:
 {% for group in [{ id: "values", heading: page_data.valuesHeading, prefix: "V", items: page_data.values }, { id: "tech", heading: page_data.positionsHeading, prefix: "T", items: page_data.positions }] %}
 <section class="sec" id="{{ group.id }}"><div class="wrap">
   <h2>// {{ group.heading }}</h2>
-  <div class="rule" aria-hidden="true">{{ rule }}</div>
   <div class="files">
     {% for item in group.items %}
     <article class="file">
@@ -30,7 +29,6 @@ eleventyComputed:
 
 <section class="sec" id="more"><div class="wrap">
   <h2>// {{ page_data.ctaHeading }}</h2>
-  <div class="rule" aria-hidden="true">{{ rule }}</div>
   <div class="cta">
     <p>{{ page_data.ctaText }}</p>
     <a class="btn" href="{{ '/standards/' | rel(siteUrl) }}">&gt; {{ page_data.ctaButton }}_</a>

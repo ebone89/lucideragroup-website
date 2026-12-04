@@ -1,7 +1,6 @@
-{% macro tips(id, heading, intro, tips, rule) %}
+{% macro tips(id, heading, intro, tips) %}
 <section class="sec" id="{{ id }}"><div class="wrap">
   <h2>// {{ heading }}</h2>
-  <div class="rule" aria-hidden="true">{{ rule }}</div>
   {% if intro %}<p style="max-width:640px;margin-bottom:22px">{{ intro }}</p>{% endif %}
   <div class="grid">
     <div class="panel"><div class="id">CHANNEL 01</div><h3>{{ tips.signal.title }}</h3><p>{{ tips.signal.text }}</p><p class="handle">ecb.77</p></div>

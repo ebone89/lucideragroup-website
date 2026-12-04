@@ -16,13 +16,11 @@ eleventyComputed:
 
 <section class="sec"><div class="wrap prose">
   <h2>{{ about.whoHeading }}</h2>
-  <div class="rule" aria-hidden="true">{{ rule }}</div>
   <p>{{ about.whoBefore }}<a href="mailto:ethan@lucideragroup.com">ethan@lucideragroup.com</a>{{ about.whoAfter }}</p>
 </div></section>
 
 <section class="sec"><div class="wrap prose">
   <h2>{{ about.servicesHeading }}</h2>
-  <div class="rule" aria-hidden="true">{{ rule }}</div>
   {% for service in about.services %}
   <div class="service">
     <div class="id">{{ service.id }}</div>

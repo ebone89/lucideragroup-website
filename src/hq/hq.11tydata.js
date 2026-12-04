@@ -14,7 +14,6 @@ function siteLink(site, path = "") {
 export default {
   site: "hq",
   layout: "hq/_layouts/base.njk",
-  rule: "=".repeat(112),
   eleventyComputed: {
     siteLinks: () => ({
       technologies: siteLink("technologies"),
