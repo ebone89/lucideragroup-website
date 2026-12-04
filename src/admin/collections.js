@@ -266,7 +266,7 @@ const newsroom = [
       str("kicker", "Kicker"),
       str("headLead", "Headline start"),
       str("headEm", "Headline highlighted words"),
-      str("headTail", "Headline end"),
+      str("headTail", "Headline end", { required: false, hint: "Optional words after the highlighted words." }),
       text("intro", "Intro"),
       str("readoutCommand", "Readout command"),
       readout("status"),

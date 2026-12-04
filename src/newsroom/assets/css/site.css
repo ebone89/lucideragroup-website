@@ -2,6 +2,7 @@
 
 .hero .readout{border-left-color:var(--accent)}
 .hero .readout b{color:var(--manila)}
+.hero-home h1{font-size:clamp(26px,3.2vw,38px);line-height:1.2;overflow-wrap:normal;text-wrap:balance}
 
 .page-head{padding:50px 0 0}
 .page-head h1{font-family:'IBM Plex Mono',monospace;color:#fff;font-size:clamp(26px,4vw,38px);line-height:1.15;margin:8px 0 14px;overflow-wrap:anywhere}

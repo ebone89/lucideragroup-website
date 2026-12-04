@@ -7,11 +7,11 @@ eleventyComputed:
 {% from "dots.njk" import leader %}
 {% from "src/newsroom/_partials/blocks.njk" import tips, caseFolder %}
 {% set home = data.newsroom.home %}
-<section class="hero"><div class="wrap">
+<section class="hero hero-home"><div class="wrap">
   <img src="{{ '/assets/images/lucid-era-logo-main.png' | rel(siteUrl) }}" alt="Lucid Era Media logo" width="240" height="240">
   <div>
     <div class="kicker">{{ home.kicker }}</div>
-    <h1>{{ home.headLead }} <em>{{ home.headEm }}</em> {{ home.headTail }}<span class="cursor"></span></h1>
+    <h1>{{ home.headLead }} <em>{{ home.headEm }}</em>{% if home.headTail %} {{ home.headTail }}{% endif %}<span class="cursor"></span></h1>
     <p>{{ home.intro }}</p>
     <div class="readout"><div>{{ home.readoutCommand }}</div>{% for line in home.readout %}{{ leader(line.label, 18) }} <b>{{ line.status }}</b>{% if not loop.last %}<br>{% endif %}{% endfor %}</div>
   </div>

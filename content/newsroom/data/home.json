@@ -1,11 +1,11 @@
 {
   "title": "Lucid Era Media | Investigations and Commentary from Putnam County",
-  "description": "Lucid Era Media is an independent, openly progressive newsroom in Palatka, Florida. Sourced investigations, labeled commentary, and a secure tip line.",
-  "kicker": "PUTNAM COUNTY, FLORIDA",
-  "headLead": "Accountability journalism for the",
-  "headEm": "Azalea City",
-  "headTail": "and beyond",
-  "intro": "Lucid Era Media investigates local power, public spending, and the systems shaping life in Northeast Florida. Our reporting is sourced from public records and documented methodology. Our commentary is labeled as commentary.",
+  "description": "Lucid Era Media: clear, independent reporting on the people, policies, and events that shape our world. Headquartered in Palatka, Florida.",
+  "kicker": "HEADQUARTERED IN PALATKA, FLORIDA",
+  "headLead": "Clear, independent reporting on the people, policies, and events that shape our",
+  "headEm": "world",
+  "headTail": "",
+  "intro": "Lucid Era Media investigates local power, public spending, and the systems that shape people's lives. Our reporting is sourced from public records and documented methodology. Our commentary is labeled as commentary.",
   "readoutCommand": "$ status --newsroom",
   "readout": [
     { "label": "investigations", "status": "ACTIVE" },
@@ -39,7 +39,7 @@
     }
   ],
   "tipsHeading": "GOT A TIP?",
-  "tipsIntro": "If you have documents, records, or firsthand knowledge of wrongdoing in Putnam County, we want to hear from you.",
+  "tipsIntro": "If you have documents, records, or firsthand knowledge of wrongdoing, we want to hear from you.",
   "tips": {
     "signal": { "title": "Signal", "text": "For sensitive documents or conversations, message us on Signal." },
     "email": { "title": "Email", "text": "For documents, questions, and anything that is not sensitive." },
