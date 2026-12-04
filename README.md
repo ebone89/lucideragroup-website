@@ -1,70 +1,114 @@
 # Lucid Era Group websites
 
-Four separate static sites, one folder each. There is no build step and no framework.
+This repository builds four websites with Eleventy and serves them from one Cloudflare Worker:
 
-| Folder | Site |
-| --- | --- |
-| `sites/group/` | Lucid Era Group hub (the umbrella) |
-| `sites/technologies/` | Lucid Era Technologies |
-| `sites/strategies/` | Lucid Era Strategies |
-| `sites/newsroom/` | Lucid Era Media newsroom |
+- Lucid Era Group headquarters (`hq`), at lucideragroup.com
+- Lucid Era Technologies (`technologies`)
+- Lucid Era Strategies (`strategies`)
+- Lucid Era Media, the newsroom (`newsroom`)
 
-## Layout
+Content is edited in a Decap CMS editor at `/admin/` on the headquarters site. Saving in the editor commits to this repository, and Cloudflare rebuilds and deploys the Worker.
 
-- `design/` holds the shared design source: `base.css` and the logos. Edit shared styling here only.
-- `sites/<name>/assets/` holds each site's synced copy of the shared files, plus its own `css/site.css`.
-- `tools/` holds the checker, the sync script, and the screenshot script.
-- `docs/` holds planning notes.
-- The files at the repo root (`index.html`, `about.html`, `technologies.html`, and so on) are the legacy site. They stay in place until the new domains are live.
+## What lives where
 
-## Editing shared design
+- `src/` holds the templates. Each site has its own folder (`src/hq/`, `src/technologies/`, `src/strategies/`, `src/newsroom/`) with its layout in `_layouts/`, its pages, and its own `assets/css/site.css`. `src/_shared/` holds the shared stylesheet, the logos, and the page head partial. `src/_lib/lib.js` holds the template filters.
+- `content/` holds everything the editor changes: page text and service lists as JSON in `content/<site>/data/`, newsroom investigations, commentary, and episodes, Strategies research entries, and uploaded files in `content/<site>/uploads/`.
+- `src/admin/` builds the editor at `/admin/`: the page, the Decap configuration generated from `sites.config.json`, and the script that shrinks images before upload.
+- `worker.js` and `wrangler.jsonc` define the Worker. It picks the site by hostname, serves the built files, handles the GitHub sign-in for the editor at `/api/auth`, sets security headers, and redirects old URLs.
+- `sites.config.json` lists each site's hostnames and public URL, and the repository and branch the editor saves to.
+- `tools/` holds `check_sites.py` (checks the built sites), its tests, and `screenshot.js` (screenshots every page and reports layout overflow and broken files).
+- `tests/` holds the Node tests for the template filters and the Worker.
+- `docs/` holds the design and planning records.
 
-Never hand edit the synced copies under `sites/*/assets/`. Change `design/base.css`, then copy it out:
+The build writes each site to `dist/<site>/`. The headquarters site also serves the other sites under `/_preview/<site>/` until each one has its own domain.
+
+## Local commands
+
+Node 22 or later and Python 3 are required.
+
+- `npm ci` installs the exact dependency versions.
+- `npm run build` builds all four sites into `dist/`.
+- `npm run build:preview` builds a static copy into `dist-preview/` whose links end in `index.html`, for hosts that do not resolve directory URLs.
+- `npm test` runs the Node tests and the checker's tests.
+- `npm run check` builds, then checks links, metadata, wording, and comments.
+- `npx @11ty/eleventy --serve` builds and serves `dist/` at `http://localhost:8080`, rebuilding on save.
+
+With `--serve`, open `http://localhost:8080/hq/`, `/technologies/`, `/strategies/`, or `/newsroom/`. Links inside a site work there; the headquarters cards point at `/_preview/` paths that only the Worker serves.
+
+To screenshot every page at desktop and phone width, run `npm run build` and then `node tools/screenshot.js`. It needs Playwright installed where Node can find it, writes images to the system temp folder (set `SHOT_DIR` to change that), and prints `OVERFLOW` or `BROKEN` lines for any problem.
+
+## Editing content
+
+Open `/admin/` on the headquarters host and sign in with GitHub. One GitHub login covers all four sites; the account needs write access to the repository.
+
+The collections are grouped by site:
+
+- Pages and Services collections edit the fixed text of each page: headings, introductions, service lists, and the page title and search description.
+- Strategies: Research holds research entries, each with an optional PDF.
+- Newsroom: Investigations, Commentary, and Episodes hold the newsroom's articles and podcast episodes. An episode's link to Spotify, YouTube, Apple Podcasts, or Buzzsprout shows as an embedded player; any other link shows as a plain Listen link.
+
+Entries marked Draft are saved to the repository but never published or listed. Untick Draft and save again to publish.
+
+Images over 400 KB chosen through the upload button are shrunk to at most 1600 pixels on the longest side before upload. JPEG and WebP files become JPEG; PNG files stay PNG so transparency is kept. Images dragged and dropped into the editor are uploaded as they are, so use the upload button for large photos.
+
+Each save is a commit. The site updates once Cloudflare finishes the next build, usually within a few minutes.
+
+## One-time setup
+
+### GitHub OAuth App
+
+In GitHub, open Settings, Developer settings, OAuth Apps, and create a new OAuth App:
+
+- Homepage URL: `https://<worker host>`
+- Authorization callback URL: `https://<worker host>/api/auth/callback`
+
+`<worker host>` is the host that serves the editor, for example `lucidera-sites.<account>.workers.dev` while testing. The callback must be on the same host that serves `/api/auth`, because the sign-in check uses a cookie set on that host.
+
+Generate a client secret, then store both values as Worker secrets. They are never written to a file.
 
 ```bash
-# edit design/base.css, then push it into every site
-python3 tools/sync_shared.py
+npx wrangler secret put GITHUB_CLIENT_ID
+npx wrangler secret put GITHUB_CLIENT_SECRET
 ```
 
-Site-only styling goes in that site's `assets/css/site.css`.
+### Cloudflare Worker
 
-## Checks before committing
+In the Cloudflare dashboard, create a Worker by importing a Git repository (Workers Builds), and set:
 
-```bash
-# links, shared files, required tags, banned punctuation
-python3 tools/check_sites.py
+- Worker name: `lucidera-sites` (it must match `name` in `wrangler.jsonc`)
+- Repository: `ebone89/lucideragroup-website`
+- Production branch: `claude/keen-bell-emsl7a`
+- Build command: `npm ci && npm run build`
+- Deploy command: `npx wrangler deploy`
 
-# tests for the checker itself
-python3 -m unittest tools/test_check_sites.py
-```
+The Worker then answers on its `*.workers.dev` address. Any `*.workers.dev` host is treated as the headquarters site and is marked noindex, so `https://<worker host>/admin/` and `https://<worker host>/_preview/newsroom/` work for testing.
 
-Both must pass.
+## sites.config.json
 
-## Local preview and screenshots
+When a site gets its own domain, add every hostname it answers on to that site's `hosts` (for example both `example.com` and `www.example.com`), set its `url` to the public address such as `https://example.com`, and commit. Then add the same hostnames as custom domains on the Worker in Cloudflare. A site with an empty `url` is reached through `/_preview/<site>/` on the headquarters host, and the headquarters cards link there.
 
-Open any page directly in a browser, for example `sites/group/index.html`. Pages use relative links, so no server is needed.
+`cms.branch` is the branch the editor saves to; it must be the Worker's production branch. `cms.baseUrl` stays empty so the editor signs in through `/api/auth` on its own host. Set it only if the editor must sign in through a different host.
 
-```bash
-# screenshot every page at 1280px and 390px, and print OVERFLOW lines for horizontal scroll
-node tools/screenshot.js
+## Cutover to lucideragroup.com
 
-# only some pages, with a chosen output folder
-SHOT_DIR=/tmp/shots node tools/screenshot.js sites/newsroom/index.html
-```
+lucideragroup.com is currently served by an older Worker. Nothing here changes it until these steps are done, in order:
 
-This needs Node with Playwright installed. Fonts and the newsroom charts load from public CDNs, so they appear blank or fall back to default fonts when the machine is offline.
+1. In the Cloudflare dashboard, check which branch the current live Worker deploys from. If it is `main`, pause its builds or disconnect its Git connection before merging, so the merge does not redeploy the live site from the new code. It keeps serving its last deployment.
+2. Merge `claude/keen-bell-emsl7a` into `main`.
+3. In the `lucidera-sites` Worker's build settings, change the production branch to `main`. In `sites.config.json`, change `cms.branch` to `main` and commit that to `main`.
+4. Remove lucideragroup.com and www.lucideragroup.com from the old Worker and add them as custom domains on `lucidera-sites`.
+5. In the GitHub OAuth App, change the homepage URL to `https://lucideragroup.com` and the callback URL to `https://lucideragroup.com/api/auth/callback`. Sign in at `https://lucideragroup.com/admin/` to confirm.
+6. Disconnect the old Worker from the repository, or delete it.
 
-## Deploying
+## Old links
 
-Each `sites/<name>/` folder is a complete site. On any static host, create one project per site and set its publish directory to that folder, then attach the domain:
+On the headquarters host, the Worker permanently redirects the old page addresses:
 
-- `sites/group/` to the main Lucid Era Group domain
-- `sites/technologies/` to the Technologies domain
-- `sites/strategies/` to the Strategies domain
-- `sites/newsroom/` to the newsroom domain
+- `/index.html` to the headquarters home page
+- `/about.html` to `/about/`
+- `/technologies.html` to the Technologies home page
+- `/investigations.html` to the newsroom investigations page
+- `/east-palatka-data-center.html` to the East Palatka investigation
+- `/media.html` to the newsroom media page
 
-Nothing in a site depends on files outside its own folder.
-
-## Swapping the hub's branch links
-
-The hub links to the three company sites with relative paths so it works before any domain exists. When the domains are live, edit the three company cards in `sites/group/index.html` (the `<a class="card" href="...">` lines) and replace `../technologies/index.html`, `../strategies/index.html`, and `../newsroom/index.html` with the full URLs. The branch sites already link to the hub at https://lucideragroup.com and need no change.
+Redirects to a branch site go to its `url` from `sites.config.json`, or to its `/_preview/<site>/` path until it has one.
