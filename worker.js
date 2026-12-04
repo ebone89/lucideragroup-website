@@ -41,12 +41,20 @@ const LEGACY = {
   '/media.html': ['newsroom', 'media/'],
 };
 
+function normalizeHost(host) {
+  return String(host || '').toLowerCase().replace(/\.$/, '');
+}
+
+function isTestHost(host) {
+  return normalizeHost(host).endsWith('.workers.dev');
+}
+
 export function siteForHost(host, cfg) {
-  const name = String(host || '').toLowerCase().replace(/\.$/, '');
+  const name = normalizeHost(host);
   for (const [site, entry] of Object.entries(cfg.sites)) {
     if (entry.hosts.some((h) => h.toLowerCase() === name)) return site;
   }
-  return name.endsWith('.workers.dev') ? 'hq' : null;
+  return isTestHost(name) ? 'hq' : null;
 }
 
 function siteBase(site, cfg) {
@@ -210,7 +218,7 @@ async function route(request, env, url, cfg) {
   const preview = path.match(/^\/_preview\/([^/]+)(\/.*)?$/);
   if (preview) {
     const [, target, rest = ''] = preview;
-    if (!Object.hasOwn(cfg.sites, target)) return { response: notFound() };
+    if (target === 'hq' || !Object.hasOwn(cfg.sites, target)) return { response: notFound() };
     const response = await serveAsset(request, env, url, target, rest, `/_preview/${target}`);
     return { response, noindex: true };
   }
@@ -225,7 +233,7 @@ export async function handleRequest(request, env, cfg = config) {
   const headers = new Headers(response.headers);
   for (const [name, value] of Object.entries(BASE_HEADERS)) headers.set(name, value);
   headers.set('Content-Security-Policy', csp);
-  if (noindex) headers.set('X-Robots-Tag', 'noindex');
+  if (noindex || isTestHost(url.hostname)) headers.set('X-Robots-Tag', 'noindex');
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 

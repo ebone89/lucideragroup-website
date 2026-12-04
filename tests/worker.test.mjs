@@ -288,3 +288,21 @@ test('every response carries the security headers', async () => {
     assert.equal(res.headers.get('Permissions-Policy'), 'camera=(), microphone=(), geolocation=()', url);
   }
 });
+
+test('every workers.dev response is marked noindex', async () => {
+  for (const path of ['/', '/about/', '/media.html', '/api/auth', '/_preview/newsroom/', '/_preview/hq/']) {
+    const res = await get('https://lucidera-sites.someone.workers.dev' + path, makeEnv());
+    assert.equal(res.headers.get('X-Robots-Tag'), 'noindex', path);
+  }
+  const res = await get('https://lucideragroup.com/about/', makeEnv());
+  assert.equal(res.headers.get('X-Robots-Tag'), null);
+});
+
+test('HQ preview path is closed', async () => {
+  for (const path of ['/_preview/hq', '/_preview/hq/', '/_preview/hq/about/', '/_preview/hq/admin/']) {
+    const env = makeEnv();
+    const res = await get('https://lucideragroup.com' + path, env);
+    assert.equal(res.status, 404, path);
+    assert.deepEqual(env.seen, [], path);
+  }
+});
