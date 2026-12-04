@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { rel, relHtml, isPublished, embedFor, readableDate, monthYear, markdown, md } from "./src/_lib/lib.js";
+import { rel, relHtml, isPublished, embedFor, readableDate, monthYear, isoDate, markdown, md } from "./src/_lib/lib.js";
 
 const config = JSON.parse(fs.readFileSync("sites.config.json", "utf8"));
 const siteKeys = Object.keys(config.sites);
@@ -85,6 +85,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("embedFor", embedFor);
   eleventyConfig.addFilter("readableDate", readableDate);
   eleventyConfig.addFilter("monthYear", monthYear);
+  eleventyConfig.addFilter("isoDate", isoDate);
   eleventyConfig.addFilter("markdown", markdown);
   eleventyConfig.setLibrary("md", md);
 

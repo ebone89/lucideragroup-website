@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { rel, relHtml, isPublished, embedFor, readableDate, monthYear, markdown } from "../src/_lib/lib.js";
+import { rel, relHtml, isPublished, embedFor, readableDate, monthYear, isoDate, markdown } from "../src/_lib/lib.js";
 
 test("rel makes site-root paths relative to the page", () => {
   assert.equal(rel("/investigations/", "/"), "investigations/");
@@ -126,4 +126,12 @@ test("every markdown filter and Markdown entry body in src goes through relHtml"
       }
     }
   }
+});
+
+test("isoDate gives YYYY-MM-DD in UTC, empty for missing or bad dates", () => {
+  assert.equal(isoDate("2026-04-29"), "2026-04-29");
+  assert.equal(isoDate(new Date(Date.UTC(2026, 3, 29))), "2026-04-29");
+  assert.equal(isoDate(""), "");
+  assert.equal(isoDate(undefined), "");
+  assert.equal(isoDate("not a date"), "");
 });

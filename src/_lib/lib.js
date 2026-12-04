@@ -91,6 +91,12 @@ export function monthYear(date) {
   return Number.isNaN(d.getTime()) ? "" : monthFormat.format(d);
 }
 
+export function isoDate(date) {
+  if (date == null || date === "") return "";
+  const d = date instanceof Date ? date : new Date(date);
+  return Number.isNaN(d.getTime()) ? "" : d.toISOString().slice(0, 10);
+}
+
 export function markdown(text) {
   return md.render(text == null ? "" : String(text));
 }

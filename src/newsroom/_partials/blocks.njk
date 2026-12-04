@@ -17,7 +17,7 @@
     <span class="tab">CASE NO. {{ entry.data.case_number }}</span>
     <div class="folder">
       <div class="stamp">PUBLISHED</div>
-      <div class="meta"><span><b>FILED:</b> {{ entry.data.date | monthYear | upper }}</span>{% if entry.data.location %}<span><b>LOCATION:</b> {{ entry.data.location | upper }}</span>{% endif %}{% if entry.data.status %}<span><b>STATUS:</b> {{ entry.data.status | upper }}</span>{% endif %}</div>
+      <div class="meta"><span><b>DATE:</b> {{ entry.data.date | isoDate }}</span>{% if entry.data.location %}<span class="detail"><b>LOCATION:</b> {{ entry.data.location | upper }}</span>{% endif %}{% if entry.data.status %}<span class="detail"><b>STATUS:</b> {{ entry.data.status | upper }}</span>{% endif %}</div>
       <h3>{{ entry.data.title }}</h3>
       {% if entry.data.summary %}<p>{{ entry.data.summary }}</p>{% endif %}
       <a class="open" href="{{ ('/investigations/' + entry.fileSlug + '/') | rel(siteUrl) }}">&gt; {{ openLink }}_</a>
