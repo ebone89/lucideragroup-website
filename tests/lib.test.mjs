@@ -15,6 +15,13 @@ test("rel leaves absolute URLs, mailto, and fragments unchanged", () => {
   assert.equal(rel("#tips", "/"), "#tips");
 });
 
+test("rel keeps a query string and fragment after the relative path", () => {
+  assert.equal(rel("/research/?q=1", "/services/"), "../research/?q=1");
+  assert.equal(rel("/standards/#firewall", "/"), "standards/#firewall");
+  assert.equal(rel("/a/?q=1#top", "/a/b/"), "../?q=1#top");
+  assert.equal(rel("/stand/?x=1", "/", { explicitIndex: true }), "stand/index.html?x=1");
+});
+
 test("rel with explicitIndex appends index.html to directory targets", () => {
   assert.equal(rel("/investigations/", "/", { explicitIndex: true }), "investigations/index.html");
   assert.equal(rel("/", "/a/", { explicitIndex: true }), "../index.html");
@@ -45,7 +52,18 @@ test("embedFor builds player URLs for supported podcast hosts", () => {
 });
 
 test("embedFor returns null for bad or unsupported URLs", () => {
-  for (const url of ["not a url", "", undefined, "https://example.com/ep1", "javascript:alert(1)"]) {
+  for (const url of [
+    "not a url", "", undefined, "https://example.com/ep1", "javascript:alert(1)",
+    "https://open.spotify.com.evil.com/episode/4rOoJ6Egrf8K2IrywzwOMk",
+    "https://evil.com/open.spotify.com/episode/4rOoJ6Egrf8K2IrywzwOMk",
+    "https://youtube.com.evil.com/watch?v=dQw4w9WgXcQ",
+    "http://open.spotify.com/episode/4rOoJ6Egrf8K2IrywzwOMk",
+    "http://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "https://www.youtube.com/watch?v=short",
+    "https://www.youtube.com/watch?v=dQw4w9WgXcQ%22%3E",
+    "https://youtu.be/dQw4w9WgXc!",
+    "https://www.youtube.com/watch",
+  ]) {
     assert.equal(embedFor(url), null, String(url));
   }
 });

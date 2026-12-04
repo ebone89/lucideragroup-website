@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Built paths under dist/<site>/; each site task adds its pages here.
+# Paths under dist/<site>/.
 REQUIRED_PAGES = {
     "hq": ["index.html", "about/index.html", "mission/index.html", "admin/index.html", "admin/config.yml"],
     "technologies": ["index.html", "services/index.html", "contact/index.html"],
@@ -112,7 +112,6 @@ def line_of(text: str, index: int) -> int:
 
 
 def run(root: Path) -> list[str]:
-    """Returns violation strings; empty means pass."""
     root = Path(root)
     out: list[str] = []
 
@@ -182,7 +181,6 @@ def front_matter_keys(text: str) -> set[str]:
 
 
 def shape_problems(fields: list, values: list, where: str) -> list[str]:
-    """Compares Decap fields with every object they edit; config.yml is written as JSON, which is YAML."""
     out = []
     names = [f.get("name") for f in fields]
     for value in values:
@@ -216,11 +214,11 @@ def shape_problems(fields: list, values: list, where: str) -> list[str]:
 
 
 def check_cms(root: Path, v):
-    """cms-fields: every Decap field matches the content it edits."""
     path = root / CMS_CONFIG
     if not path.is_file():
         return
     try:
+        # The build writes config.yml as JSON, which is also valid YAML.
         cms = json.loads(path.read_text(encoding="utf-8"))
         collections = cms["collections"]
     except (ValueError, KeyError, TypeError) as e:
@@ -297,7 +295,6 @@ def check_banner(f: Path, text: str, v):
 
 
 def check_text(f: Path, site, text: str, v):
-    """Dash and banned-term rules; site is None for files that belong to no single site."""
     for ch, name in (("\u2014", "em dash"), ("\u2013", "en dash")):
         if ch in text:
             v(f, "dash", f"{name} on line {line_of(text, text.index(ch))}")

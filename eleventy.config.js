@@ -26,8 +26,7 @@ export default function (eleventyConfig) {
     eleventyConfig.ignores.add(ignore);
   }
 
-  // Layout names like "hq/_layouts/base.njk" resolve from src/; layouts cannot be "src" itself
-  // because Eleventy never builds pages inside its layouts directory.
+  // Aliases rather than dir.layouts = "src": Eleventy never builds pages inside its layouts directory.
   for (const site of fs.readdirSync("src")) {
     const dir = path.join("src", site, "_layouts");
     if (!fs.existsSync(dir)) continue;
@@ -39,7 +38,8 @@ export default function (eleventyConfig) {
   for (const site of siteKeys) {
     eleventyConfig.addPassthroughCopy({ [`src/${site}/assets`]: `${site}/assets` });
     if (fs.existsSync(`content/${site}/uploads`)) {
-      eleventyConfig.addPassthroughCopy({ [`content/${site}/uploads`]: `${site}/uploads` });
+      eleventyConfig.addPassthroughCopy({ [`content/${site}/uploads`]: `${site}/uploads` },
+        { filter: ["**", "!**/.gitkeep"] });
     }
   }
   for (const name of ["resize-uploads.js", "cms-init.js"]) {

@@ -13,7 +13,8 @@ window.addEventListener("DOMContentLoaded", () => {
       }
       window.CMS.init({ config: { ...config, load_config_file: false } });
     })
-    .catch(() => {
+    .catch((err) => {
+      console.error(err);
       const note = document.createElement("p");
       note.style.cssText = "font: 16px/1.5 sans-serif; margin: 40px auto; max-width: 560px; padding: 0 16px";
       note.textContent = "The editor could not load. Check your connection and reload the page.";

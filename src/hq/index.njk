@@ -14,7 +14,8 @@ eleventyComputed:
       <span class="line">{{ line.lead }} <em>{{ line.em }}</em>{% if loop.last %}<span class="cursor"></span>{% endif %}</span>
       {%- endfor -%}
     </h1>
-    <div class="readout"><div>{{ home.readoutCommand }}</div>{% for line in home.readout %}{{ line.label }} <b>{{ line.status }}</b>{% if not loop.last %}<br>{% endif %}{% endfor %}</div>
+    <div class="readout"><div>{{ home.readoutCommand }}</div>{% for line in home.readout %}{{ line.label }} <b>{{ line.status }}</b>{% if not loop.last %}<br>{% endif %}
+    {%- endfor %}</div>
   </div>
 </div></section>
 
