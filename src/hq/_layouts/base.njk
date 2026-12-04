@@ -8,7 +8,7 @@
   <a class="wordmark" href="{{ '/' | rel(siteUrl) }}"><img src="{{ '/assets/images/lucid-era-detective-mark.png' | rel(siteUrl) }}" alt="" width="28" height="28"><div>LUCID_ERA<span>://hq</span></div></a>
   <ul>
     <li><a href="{{ '/#services' | rel(siteUrl) }}">Services</a></li>
-    <li><a href="{{ '/#separate' | rel(siteUrl) }}">How we work</a></li>
+        <li><a href="{{ '/mission/' | rel(siteUrl) }}"{% if siteUrl == '/mission/' %} aria-current="page"{% endif %}>Standards</a></li>
     <li><a href="{{ '/about/' | rel(siteUrl) }}"{% if siteUrl == '/about/' %} aria-current="page"{% endif %}>About</a></li>
     <li><a href="mailto:ethan@lucideragroup.com">Contact</a></li>
   </ul>

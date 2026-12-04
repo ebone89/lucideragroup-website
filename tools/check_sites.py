@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Built paths under dist/<site>/; each site task adds its pages here.
 REQUIRED_PAGES = {
-    "hq": ["index.html", "about/index.html"],
+    "hq": ["index.html", "about/index.html", "mission/index.html"],
     "technologies": ["index.html", "services/index.html", "contact/index.html"],
     "strategies": ["index.html", "services/index.html", "contact/index.html", "research/index.html"],
     "newsroom": ["index.html", "investigations/index.html", "investigations/east-palatka/index.html",

@@ -1,0 +1,18 @@
+{
+  "title": "Mission and Standards | Headquarters",
+  "description": "The mission of Lucid Era Group and the standards that govern its client work and its reporting.",
+  "kicker": "LUCID ERA GROUP",
+  "heading": "Mission and",
+  "headingEm": "standards",
+  "missionHeading": "// MISSION",
+  "mission": "Lucid Era Group exists so that individuals, small businesses, community organizations, and nonprofits have the tools larger institutions take for granted: professional IT support, in-depth data analysis, and clear, factual reporting, at prices they can afford.",
+  "standardsHeading": "// OUR STANDARDS",
+  "standards": [
+    "We do not report on current clients.",
+    "We do not report on former clients who are not public figures.",
+    "We may report on public figures we have worked for in the past, such as elected officials. When we do, we disclose the past relationship in the story.",
+    "Information gathered through our IT or consulting work is never used in our reporting.",
+    "Client work is confidential.",
+    "Every factual claim we publish is sourced and documented."
+  ]
+}

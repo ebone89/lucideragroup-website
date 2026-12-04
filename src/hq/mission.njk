@@ -1,0 +1,30 @@
+---
+permalink: /hq/mission/index.html
+eleventyComputed:
+  title: "{{ data.hq.mission.title }}"
+  description: "{{ data.hq.mission.description }}"
+---
+{% set mission = data.hq.mission %}
+<section class="hero"><div class="wrap">
+  <img src="{{ '/assets/images/lucid-era-logo-main.png' | rel(siteUrl) }}" alt="Lucid Era Group logo" width="240" height="240">
+  <div>
+    <div class="kicker">{{ mission.kicker }}</div>
+    <h1>{{ mission.heading }} <em>{{ mission.headingEm }}</em><span class="cursor"></span></h1>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap prose">
+  <h2>{{ mission.missionHeading }}</h2>
+  <div class="rule" aria-hidden="true">{{ rule }}</div>
+  <p>{{ mission.mission }}</p>
+</div></section>
+
+<section class="sec"><div class="wrap prose">
+  <h2>{{ mission.standardsHeading }}</h2>
+  <div class="rule" aria-hidden="true">{{ rule }}</div>
+  <ol class="standards">
+    {% for item in mission.standards %}
+    <li><span class="id">STD-0{{ loop.index }}</span><p>{{ item }}</p></li>
+    {% endfor %}
+  </ol>
+</div></section>

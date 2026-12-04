@@ -31,12 +31,3 @@ eleventyComputed:
   </div>
   {% endfor %}
 </div></section>
-
-<section class="sec" id="separate"><div class="wrap prose">
-  <h2>{{ about.separationHeading }}</h2>
-  <div class="rule" aria-hidden="true">{{ rule }}</div>
-  {% for paragraph in about.separation %}
-  <p>{{ paragraph }}</p>
-  {% endfor %}
-  <p><a href="{{ '/#services' | rel(siteUrl) }}" class="go">{{ about.backLink }}</a></p>
-</div></section>

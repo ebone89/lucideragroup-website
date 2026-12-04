@@ -5,7 +5,7 @@ eleventyComputed:
   description: "{{ data.hq.home.description }}"
 ---
 {% set home = data.hq.home %}
-<section class="hero"><div class="wrap">
+<section class="hero hero-home"><div class="wrap">
   <img src="{{ '/assets/images/lucid-era-logo-main.png' | rel(siteUrl) }}" alt="Lucid Era Group logo" width="240" height="240">
   <div>
     <div class="kicker">{{ home.kicker }}</div>
@@ -26,10 +26,4 @@ eleventyComputed:
     <a class="card" href="{{ siteLinks[card.site] }}"><div class="id">{{ card.id }}</div><h3>{{ card.title }}</h3><p>{{ card.text }}</p><span class="go">&gt; visit site_</span></a>
     {% endfor %}
   </div>
-</div></section>
-
-<section class="sec" id="separate"><div class="wrap">
-  <h2>{{ home.separateHeading }}</h2>
-  <div class="rule" aria-hidden="true">{{ rule }}</div>
-  <div class="memo">{{ home.separateBefore }}<a href="{{ siteLinks.standards }}" class="go">{{ home.separateLink }}</a>{{ home.separateAfter }}</div>
 </div></section>
