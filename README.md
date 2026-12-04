@@ -24,7 +24,7 @@ The build writes each site to `dist/<site>/`. The headquarters site also serves 
 
 ## Local commands
 
-Node 22 or later and Python 3 are required.
+Node 22.12 or later and Python 3 are required. `.node-version` pins the build to Node 22, which Cloudflare's build image reads; wrangler 4.170.0 does not run on older Node.
 
 - `npm ci` installs the exact dependency versions.
 - `npm run build` builds all four sites into `dist/`.
@@ -43,9 +43,13 @@ Open `/admin/` on the headquarters host and sign in with GitHub. One GitHub logi
 
 The collections are grouped by site:
 
-- Pages and Services collections edit the fixed text of each page: headings, introductions, service lists, and the page title and search description.
-- Strategies: Research holds research entries, each with an optional PDF.
-- Newsroom: Investigations, Commentary, and Episodes hold the newsroom's articles and podcast episodes. An episode's link to Spotify, YouTube, Apple Podcasts, or Buzzsprout shows as an embedded player; any other link shows as a plain Listen link.
+- Headquarters: Pages
+- Technologies: Pages, and Technologies: Services
+- Strategies: Pages, Strategies: Services, and Strategies: Research
+- Newsroom: Investigations, Newsroom: Commentary, and Newsroom: Episodes
+- Newsroom: Home and Media text, Newsroom: What We Stand For, and Newsroom: Standards
+
+The Pages and text collections, and both Services collections, edit the fixed text of each page: headings, introductions, service lists, and the page title and search description. Strategies: Research holds research entries, each with an optional PDF. Newsroom: Investigations, Commentary, and Episodes hold the newsroom's articles and podcast episodes. An episode's link to Spotify, YouTube, Apple Podcasts, or Buzzsprout shows as an embedded player; any other link shows as a plain Listen link.
 
 Entries marked Draft are saved to the repository but never published or listed. Untick Draft and save again to publish.
 
@@ -55,23 +59,9 @@ Each save is a commit. The site updates once Cloudflare finishes the next build,
 
 ## One-time setup
 
-### GitHub OAuth App
+Do these steps in order. The OAuth App needs the Worker's address, and the Worker needs the OAuth App's keys.
 
-In GitHub, open Settings, Developer settings, OAuth Apps, and create a new OAuth App:
-
-- Homepage URL: `https://<worker host>`
-- Authorization callback URL: `https://<worker host>/api/auth/callback`
-
-`<worker host>` is the host that serves the editor, for example `lucidera-sites.<account>.workers.dev` while testing. The callback must be on the same host that serves `/api/auth`, because the sign-in check uses a cookie set on that host.
-
-Generate a client secret, then store both values as Worker secrets. They are never written to a file.
-
-```bash
-npx wrangler secret put GITHUB_CLIENT_ID
-npx wrangler secret put GITHUB_CLIENT_SECRET
-```
-
-### Cloudflare Worker
+### 1. Create the Worker
 
 In the Cloudflare dashboard, create a Worker by importing a Git repository (Workers Builds), and set:
 
@@ -81,11 +71,42 @@ In the Cloudflare dashboard, create a Worker by importing a Git repository (Work
 - Build command: `npm ci && npm run build`
 - Deploy command: `npx wrangler deploy`
 
-The Worker then answers on its `*.workers.dev` address. Any `*.workers.dev` host is treated as the headquarters site and is marked noindex, so `https://<worker host>/admin/` and `https://<worker host>/_preview/newsroom/` work for testing.
+When the first build finishes, note the Worker's address, `lucidera-sites.<account>.workers.dev`. This is `<worker host>` below. Any `*.workers.dev` host is treated as the headquarters site and is marked noindex, so `https://<worker host>/` and `https://<worker host>/_preview/newsroom/` work for testing. The editor at `/admin/` loads but cannot sign in until step 3 is done.
+
+### 2. Create the GitHub OAuth App
+
+In GitHub, open Settings, Developer settings, OAuth Apps, and create a new OAuth App:
+
+- Homepage URL: `https://<worker host>`
+- Authorization callback URL: `https://<worker host>/api/auth/callback`
+
+The callback must be on the same host that serves `/api/auth`, because the sign-in check uses a cookie set on that host. Generate a client secret and keep the page open for the next step.
+
+### 3. Add the keys to the Worker
+
+In the Cloudflare dashboard, open the `lucidera-sites` Worker, then Settings, Variables and Secrets, and add two entries with type Secret:
+
+- `GITHUB_CLIENT_ID`: the OAuth App's client ID
+- `GITHUB_CLIENT_SECRET`: the client secret
+
+Alternatively, from a checkout of this repository after `npm ci`, run `npx wrangler login` and then:
+
+```bash
+npx wrangler secret put GITHUB_CLIENT_ID
+npx wrangler secret put GITHUB_CLIENT_SECRET
+```
+
+The keys are never written to a file in this repository.
+
+### 4. Deploy and sign in
+
+Redeploy the Worker, or push a commit to trigger a build, so it picks up the secrets. Then open `https://<worker host>/admin/` and sign in with GitHub. Keep the browser's developer console open during the first sign-in and check it for errors; a sign-in window that stays open or a blocked request shows up there first.
 
 ## sites.config.json
 
 When a site gets its own domain, add every hostname it answers on to that site's `hosts` (for example both `example.com` and `www.example.com`), set its `url` to the public address such as `https://example.com`, and commit. Then add the same hostnames as custom domains on the Worker in Cloudflare. A site with an empty `url` is reached through `/_preview/<site>/` on the headquarters host, and the headquarters cards link there.
+
+Until the newsroom has its own domain, its pages are served from `/_preview/newsroom/` and marked noindex, so they will not appear in search results. The same is true of Technologies and Strategies. Add each site's domain to `sites.config.json` at cutover, or as soon as the domain is ready, so its pages can be indexed.
 
 `cms.branch` is the branch the editor saves to; it must be the Worker's production branch. `cms.baseUrl` stays empty so the editor signs in through `/api/auth` on its own host. Set it only if the editor must sign in through a different host.
 
@@ -98,7 +119,8 @@ lucideragroup.com is currently served by an older Worker. Nothing here changes i
 3. In the `lucidera-sites` Worker's build settings, change the production branch to `main`. In `sites.config.json`, change `cms.branch` to `main` and commit that to `main`.
 4. Remove lucideragroup.com and www.lucideragroup.com from the old Worker and add them as custom domains on `lucidera-sites`.
 5. In the GitHub OAuth App, change the homepage URL to `https://lucideragroup.com` and the callback URL to `https://lucideragroup.com/api/auth/callback`. Sign in at `https://lucideragroup.com/admin/` to confirm.
-6. Disconnect the old Worker from the repository, or delete it.
+6. Add the newsroom's domain, and the Technologies and Strategies domains once they exist, to `sites.config.json` as described above, and add them as custom domains on `lucidera-sites`. Until then those sites stay under `/_preview/` and out of search results.
+7. Disconnect the old Worker from the repository, or delete it.
 
 ## Old links
 
