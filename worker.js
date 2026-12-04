@@ -12,15 +12,28 @@ const BASE_HEADERS = {
 
 const LOCKDOWN = ["base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'", "object-src 'none'"];
 
-const CSP_SITE = [
-  "default-src 'self'",
-  "style-src 'self' https://fonts.googleapis.com 'unsafe-inline'",
-  'font-src https://fonts.gstatic.com',
-  "img-src 'self' data: blob:",
-  "script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'",
-  'frame-src https://open.spotify.com https://www.youtube-nocookie.com https://embed.podcasts.apple.com https://www.buzzsprout.com',
-  ...LOCKDOWN,
-].join('; ');
+function siteCsp(script, frame) {
+  return [
+    "default-src 'self'",
+    "style-src 'self' https://fonts.googleapis.com 'unsafe-inline'",
+    'font-src https://fonts.gstatic.com',
+    "img-src 'self' data: blob:",
+    `script-src ${script}`,
+    `frame-src ${frame}`,
+    ...LOCKDOWN,
+  ].join('; ');
+}
+
+const CSP_SITE = siteCsp("'self'", "'none'");
+
+const CSP_NEWSROOM = siteCsp(
+  "'self' https://cdn.jsdelivr.net 'unsafe-inline'",
+  'https://open.spotify.com https://www.youtube-nocookie.com https://embed.podcasts.apple.com https://www.buzzsprout.com',
+);
+
+function cspFor(site) {
+  return site === 'newsroom' ? CSP_NEWSROOM : CSP_SITE;
+}
 
 const CSP_ADMIN = [
   "default-src 'self'",
@@ -143,7 +156,7 @@ async function exchangeCode(env, code) {
 
 function handshakePage(token, url, cfg) {
   const nonce = randomHex(16);
-  // Never allow *.workers.dev here: any page there could open this popup and receive the token.
+  // Only this origin and the HQ hosts; a wildcard *.workers.dev would let any Worker page receive the token.
   const origins = [url.origin, ...cfg.sites.hq.hosts.map((h) => `https://${h}`)];
   const json = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
   const html = `<!doctype html>
@@ -211,11 +224,11 @@ async function route(request, env, url, cfg) {
   const site = siteForHost(url.hostname, cfg);
   if (!site) return { response: notFound() };
   const path = url.pathname;
-  if (path.includes('//') || path.toLowerCase().includes('%5c')) return { response: notFound() };
+  if (path.includes('//') || /%5c|%2f/i.test(path)) return { response: notFound() };
 
   if (site !== 'hq') {
     if (under(path, '/admin') || under(path, '/api/auth') || under(path, '/_preview')) return { response: notFound() };
-    return { response: await serveAsset(request, env, url, site, path, '') };
+    return { response: await serveAsset(request, env, url, site, path, ''), csp: cspFor(site) };
   }
 
   if (path === '/api/auth' || path === '/api/auth/callback') return handleAuth(request, env, url, cfg);
@@ -228,7 +241,7 @@ async function route(request, env, url, cfg) {
     const [, target, rest = ''] = preview;
     if (target === 'hq' || !Object.hasOwn(cfg.sites, target)) return { response: notFound() };
     const response = await serveAsset(request, env, url, target, rest, `/_preview/${target}`);
-    return { response, noindex: true };
+    return { response, noindex: true, csp: cspFor(target) };
   }
 
   const csp = under(path, '/admin') ? CSP_ADMIN : CSP_SITE;

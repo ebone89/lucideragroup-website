@@ -170,7 +170,37 @@ test('non-admin CSP omits unpkg and eval', async () => {
   assert.doesNotMatch(csp, /unpkg/);
   assert.doesNotMatch(csp, /unsafe-eval/);
   assert.match(csp, /frame-ancestors 'none'/);
-  assert.match(csp, /https:\/\/cdn\.jsdelivr\.net/);
+});
+
+const allCfg = structuredClone(config);
+for (const site of ['technologies', 'strategies', 'newsroom']) {
+  allCfg.sites[site].hosts = [`${site}.test`];
+  allCfg.sites[site].url = `https://${site}.test`;
+}
+const PODCAST_HOSTS = /frame-src https:\/\/open\.spotify\.com https:\/\/www\.youtube-nocookie\.com https:\/\/embed\.podcasts\.apple\.com https:\/\/www\.buzzsprout\.com/;
+
+test('HQ, Technologies, and Strategies CSP allow only same-origin scripts and no frames', async () => {
+  for (const url of ['https://lucideragroup.com/about/', 'https://technologies.test/services/',
+    'https://strategies.test/research/', 'https://lucideragroup.com/_preview/technologies/',
+    'https://lucideragroup.com/_preview/strategies/']) {
+    const res = await get(url, makeEnv(), {}, url.includes('_preview') ? config : allCfg);
+    const csp = res.headers.get('Content-Security-Policy');
+    assert.match(csp, /script-src 'self'(;|$)/, url);
+    assert.match(csp, /frame-src 'none'/, url);
+    assert.doesNotMatch(csp, /jsdelivr|spotify|unpkg|unsafe-eval/, url);
+    assert.doesNotMatch(csp.match(/script-src [^;]*/)[0], /unsafe-inline/, url);
+  }
+});
+
+test('newsroom CSP allows the chart CDN, inline scripts, and podcast frames', async () => {
+  for (const [url, cfg] of [['https://newsroom.test/media/', allCfg],
+    ['https://lucideragroup.com/_preview/newsroom/media/', config]]) {
+    const res = await get(url, makeEnv(), {}, cfg);
+    const csp = res.headers.get('Content-Security-Policy');
+    assert.match(csp, /script-src 'self' https:\/\/cdn\.jsdelivr\.net 'unsafe-inline'/, url);
+    assert.match(csp, PODCAST_HOSTS, url);
+    assert.doesNotMatch(csp, /unpkg|unsafe-eval/, url);
+  }
 });
 
 test('/api/auth redirects to GitHub with a state cookie', async () => {
@@ -316,6 +346,17 @@ test('double-slash and backslash paths never yield a protocol-relative redirect'
       const res = await get(origin + input, env, {}, cfg);
       assert.equal(res.status, 404, origin + input);
       assert.equal(res.headers.get('Location'), null, origin + input);
+      assert.deepEqual(env.seen, [], origin + input);
+    }
+  }
+});
+
+test('encoded slashes in paths return 404', async () => {
+  for (const [origin, cfg] of [['https://lucideragroup.com', config], ['https://news.test', newsCfg]]) {
+    for (const input of ['/%2fevil.example', '/%2Fevil.example', '/about%2F..%2Fadmin/', '/_preview/newsroom%2fx']) {
+      const env = makeEnv();
+      const res = await get(origin + input, env, {}, cfg);
+      assert.equal(res.status, 404, origin + input);
       assert.deepEqual(env.seen, [], origin + input);
     }
   }
