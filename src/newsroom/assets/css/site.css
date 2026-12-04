@@ -16,6 +16,9 @@
 .folders .tab{align-self:flex-start}
 .folders .folder{flex:1;display:flex;flex-direction:column}
 .folders .folder p{margin-bottom:16px}
+.folders .folder .meta{display:block;padding-right:96px;line-height:1.5}
+.folders .folder .meta span{display:inline;margin-right:12px}
+.folders .folder .stamp{top:14px;right:14px;font-size:11px;border-width:2px;padding:3px 7px}
 .folders .folder .open{margin-top:auto;align-self:flex-start}
 .folder .meta b{font-weight:700}
 
