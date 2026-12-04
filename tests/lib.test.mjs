@@ -76,3 +76,10 @@ test("monthYear formats month and year in UTC, empty for missing dates", () => {
   assert.equal(monthYear(undefined), "");
   assert.equal(monthYear("not a date"), "");
 });
+
+test("rel never returns a scheme-like first segment", () => {
+  assert.equal(rel("/standards/javascript:alert(1)", "/standards/"), "./javascript:alert(1)");
+  assert.equal(rel("/standards/javascript:alert(1)", "/standards/", { explicitIndex: true }), "./javascript:alert(1)");
+  const html = relHtml(markdown("[x](/standards/javascript:alert(1))"), "/standards/");
+  assert.doesNotMatch(html, /href="javascript:/i);
+});

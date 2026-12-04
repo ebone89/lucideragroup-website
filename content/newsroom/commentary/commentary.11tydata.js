@@ -2,6 +2,7 @@ import { isPublished } from "../../../src/_lib/lib.js";
 
 export default {
   site: "newsroom",
+  plexSansWeights: "300;400;500;600",
   layout: "newsroom/_layouts/commentary.njk",
   eleventyComputed: {
     pageTitle: (data) => `${data.title} | Lucid Era Media Commentary`,

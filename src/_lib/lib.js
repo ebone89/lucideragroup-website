@@ -20,7 +20,8 @@ export function rel(target, pageUrl, opts = {}) {
   }
   const out = "../".repeat(fromDirs.length - common) +
     toParts.slice(common).map((d) => d + "/").join("") + file;
-  return (out || "./") + suffix;
+  // A first segment with a colon would read as a URL scheme (javascript:), so anchor it to the current directory.
+  return (out && /^[^/?#]*:/.test(out) ? "./" + out : out || "./") + suffix;
 }
 
 export function isPublished(data) {
