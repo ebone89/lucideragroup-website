@@ -67,7 +67,7 @@ Every page links `assets/css/base.css` then `assets/css/site.css`. Nav and foote
 
 - [ ] **Step 1: Write `tools/test_check_sites.py`** (unittest, builds a temp `sites/` tree per test and calls `check_sites.run(root) -> list[str]`). Tests and assertions:
   - `test_clean_tree_passes`: a minimal valid site per folder returns `[]`.
-  - `test_em_dash_flagged`: a page containing `—` yields a violation containing `dash`.
+  - `test_em_dash_flagged`: a page containing `U+2014` yields a violation containing `dash`.
   - `test_branch_cross_link_flagged`: `technologies/index.html` linking `../strategies/index.html` or any `strategies` domain yields `cross-link`.
   - `test_root_absolute_path_flagged`: `src="/assets/x.png"` yields `relative-path`.
   - `test_unmarked_parent_path_flagged`: `../` in a branch site yields `relative-path`; in `group/` it passes only when the preceding line is `<!-- SWAP FOR REAL DOMAIN -->`.

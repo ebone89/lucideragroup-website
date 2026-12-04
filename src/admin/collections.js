@@ -389,7 +389,7 @@ export function cmsConfig(config, preview) {
     };
   return {
     backend,
-    media_folder: "content/hq/uploads",
+    media_folder: "/content/hq/uploads",
     public_folder: "/uploads",
     collections,
   };

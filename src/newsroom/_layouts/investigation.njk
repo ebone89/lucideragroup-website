@@ -35,9 +35,14 @@ layout: newsroom/_layouts/base.njk
       <div class="methodology-note">
         <strong>{{ page_data.sourcesHeading }}</strong>
         <ul class="sources">
-          {% for source in sources %}
-          <li>{% if source.url and (source.url.startsWith('https://') or source.url.startsWith('http://') or source.url.startsWith('/')) %}<a href="{{ source.url | rel(siteUrl) }}">{{ source.label or source.url }}</a>{% else %}{{ source.label }}{% endif %}</li>
-          {% endfor %}
+          {%- for source in sources %}
+          {%- set linkable = source.url and (source.url.startsWith('https://') or source.url.startsWith('http://') or source.url.startsWith('/')) %}
+          {%- if linkable %}
+          <li><a href="{{ source.url | rel(siteUrl) }}">{{ source.label or source.url }}</a></li>
+          {%- elif source.label %}
+          <li>{{ source.label }}</li>
+          {%- endif %}
+          {%- endfor %}
         </ul>
       </div>
       {% endif %}
