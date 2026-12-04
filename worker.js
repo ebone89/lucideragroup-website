@@ -86,12 +86,17 @@ async function serveAsset(request, env, url, site, path, mount) {
   const res = await env.ASSETS.fetch(new Request(target, request));
   const location = res.headers.get('Location');
   if (!location) return res;
-  const dest = new URL(location, target);
+  let dest;
+  try {
+    dest = new URL(location, target);
+  } catch {
+    return text('Bad gateway.', 502);
+  }
+  if (dest.origin !== target.origin) return text('Bad gateway.', 502);
   const prefix = `/${site}`;
-  if (dest.origin !== target.origin || !under(dest.pathname, prefix)) return res;
+  const publicPath = under(dest.pathname, prefix) ? mount + dest.pathname.slice(prefix.length) : dest.pathname;
   const headers = new Headers(res.headers);
-  const publicPath = (mount + dest.pathname.slice(prefix.length)).replace(/^\/+/, '/') || '/';
-  headers.set('Location', publicPath + dest.search);
+  headers.set('Location', (publicPath.replace(/^\/+/, '/') || '/') + dest.search);
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
 }
 

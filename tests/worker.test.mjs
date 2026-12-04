@@ -342,3 +342,31 @@ test('callback with an error parameter is 400 with fixed text', async () => {
   assert.equal(await res.text(), 'Sign-in was cancelled.');
   assert.equal(githubCalls.length, 0);
 });
+
+test('off-origin asset redirects become 502 with no Location', async () => {
+  const locations = ['https://evil.example/x', '//evil.example', '/\\evil.example', '\\\\evil.example'];
+  for (const [url, cfg] of [['https://lucideragroup.com/x', config], ['https://news.test/x', newsCfg]]) {
+    for (const loc of locations) {
+      const env = makeEnv(() => new Response(null, { status: 307, headers: { Location: loc } }));
+      const res = await get(url, env, {}, cfg);
+      assert.equal(res.status, 502, url + ' ' + loc);
+      assert.equal(res.headers.get('Location'), null, url + ' ' + loc);
+      assert.equal(await res.text(), 'Bad gateway.');
+      assert.equal(res.headers.get('X-Content-Type-Options'), 'nosniff');
+      assert.ok(res.headers.get('Content-Security-Policy'));
+    }
+  }
+});
+
+test('same-origin asset redirects outside the prefix never start with //', async () => {
+  const cases = [
+    ['https://lucideragroup.com/x', config, 'https://lucideragroup.com//evil.example/', '/evil.example/'],
+    ['https://news.test/x', newsCfg, '/other/path/', '/other/path/'],
+    ['https://news.test/x', newsCfg, 'https://news.test///evil.example/?q=1', '/evil.example/?q=1'],
+  ];
+  for (const [url, cfg, loc, expected] of cases) {
+    const env = makeEnv(() => new Response(null, { status: 307, headers: { Location: loc } }));
+    const res = await get(url, env, {}, cfg);
+    assert.equal(res.headers.get('Location'), expected, loc);
+  }
+});
