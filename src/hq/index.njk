@@ -1,8 +1,8 @@
 ---
 permalink: /hq/index.html
 eleventyComputed:
-  title: "{{ data.hq.home.title }}"
-  description: "{{ data.hq.home.description }}"
+  title: "{{ data.hq.home.title | safe }}"
+  description: "{{ data.hq.home.description | safe }}"
 ---
 {% set home = data.hq.home %}
 <section class="hero hero-home"><div class="wrap">

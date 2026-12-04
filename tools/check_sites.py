@@ -12,7 +12,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Paths under dist/<site>/.
 REQUIRED_PAGES = {
     "hq": ["index.html", "about/index.html", "mission/index.html", "admin/index.html", "admin/config.yml"],
     "technologies": ["index.html", "services/index.html", "contact/index.html"],
@@ -36,6 +35,7 @@ BANNER = re.compile("\u2500\u2500|={3,}|-{3,}")
 # Title used by temporary draft fixtures; seeing it in dist means a draft was published.
 DRAFT_MARKER = "DRAFT-FIXTURE"
 EMPTY_VALUE = re.compile(r"\bundefined\b|Invalid Date|>\s*null\s*<")
+DOUBLE_ESCAPE = re.compile(r"&amp;(?:amp|#39|quot|lt|gt|#x27);")
 
 CMS_CONFIG = "dist/hq/admin/config.yml"
 # Front matter fields the templates read; a folder with no entries yet is checked against this list.
@@ -339,6 +339,9 @@ def check_html(f: Path, site: str, sdir: Path, text: str, titles: dict, v, hub_u
     m = EMPTY_VALUE.search(text)
     if m:
         v(f, "empty-value", f"{m.group(0)!r} on line {line_of(text, m.start())}")
+    m = DOUBLE_ESCAPE.search(text)
+    if m:
+        v(f, "double-escape", f"{m.group(0)!r} on line {line_of(text, m.start())}")
 
     for line, ok in p.redacts:
         if not ok:

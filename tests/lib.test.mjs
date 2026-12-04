@@ -1,5 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import { rel, relHtml, isPublished, embedFor, readableDate, monthYear, markdown } from "../src/_lib/lib.js";
 
 test("rel makes site-root paths relative to the page", () => {
@@ -100,4 +102,28 @@ test("rel never returns a scheme-like first segment", () => {
   assert.equal(rel("/standards/javascript:alert(1)", "/standards/", { explicitIndex: true }), "./javascript:alert(1)");
   const html = relHtml(markdown("[x](/standards/javascript:alert(1))"), "/standards/");
   assert.doesNotMatch(html, /href="javascript:/i);
+});
+
+test("CMS Markdown links and images render relative on a nested page", () => {
+  const html = relHtml(markdown("[x](/contact/)\n\n![i](/uploads/c.png)"), "/services/");
+  assert.match(html, /<a href="\.\.\/contact\/">x<\/a>/);
+  assert.match(html, /<img src="\.\.\/uploads\/c\.png" alt="i">/);
+  assert.doesNotMatch(html, /(href|src)="\//);
+  assert.match(relHtml(markdown("[x](/contact/)"), "/research/a/", { explicitIndex: true }),
+    /href="\.\.\/\.\.\/contact\/index\.html"/);
+});
+
+test("every markdown filter and Markdown entry body in src goes through relHtml", () => {
+  const files = fs.readdirSync("src", { recursive: true }).filter((f) => f.endsWith(".njk"));
+  for (const f of files) {
+    const text = fs.readFileSync(path.join("src", f), "utf8");
+    for (const m of text.matchAll(/\|\s*markdown\s*\|\s*(\w+)/g)) {
+      assert.equal(m[1], "relHtml", `${f}: markdown output skips relHtml`);
+    }
+    if (f.includes("_layouts") && !f.endsWith("base.njk")) {
+      for (const m of text.matchAll(/\{\{\s*content\s*\|\s*(\w+)/g)) {
+        assert.equal(m[1], "relHtml", `${f}: content skips relHtml`);
+      }
+    }
+  }
 });

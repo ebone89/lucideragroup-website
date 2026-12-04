@@ -1,8 +1,8 @@
 ---
 permalink: /strategies/index.html
 eleventyComputed:
-  title: "{{ data.strategies.home.title }}"
-  description: "{{ data.strategies.home.description }}"
+  title: "{{ data.strategies.home.title | safe }}"
+  description: "{{ data.strategies.home.description | safe }}"
 ---
 {% from "dots.njk" import leader %}
 {% set home = data.strategies.home %}

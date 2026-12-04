@@ -268,6 +268,15 @@ class CheckSitesTest(unittest.TestCase):
         self.write("newsroom/index.html", page("N", "<p>nullify the undefinable</p>"))
         self.assertClean()
 
+    def test_double_escape_flagged(self):
+        for body in ("<p>Media&amp;#39;s</p>", "<p>A &amp;amp; B</p>", "<p>&amp;quot;x&amp;quot;</p>",
+                     "<p>&amp;lt;b&amp;gt;</p>", "<p>it&amp;#x27;s</p>"):
+            with self.subTest(body=body):
+                self.write("newsroom/index.html", page("N", body))
+                self.assertRule("double-escape")
+        self.write("newsroom/index.html", page("N", "<p>Media&#39;s &amp; more</p>"))
+        self.assertClean()
+
     def test_draft_marker_in_dist_flagged(self):
         self.write("newsroom/media/index.html", page("E", "<h1>DRAFT-FIXTURE</h1>", up="../"))
         self.assertRule("draft-leak")

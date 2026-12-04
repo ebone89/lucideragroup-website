@@ -1,8 +1,8 @@
 ---
 permalink: /hq/mission/index.html
 eleventyComputed:
-  title: "{{ data.hq.mission.title }}"
-  description: "{{ data.hq.mission.description }}"
+  title: "{{ data.hq.mission.title | safe }}"
+  description: "{{ data.hq.mission.description | safe }}"
 ---
 {% set mission = data.hq.mission %}
 <section class="hero"><div class="wrap">

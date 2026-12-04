@@ -9,7 +9,7 @@ layout: strategies/_layouts/base.njk
 </div></section>
 
 <section class="contact-body"><div class="wrap prose">
-  {{ content | safe }}
+  {{ content | relHtml(siteUrl) | safe }}
   {% if pdf %}<p><a class="btn" href="{{ pdf | rel(siteUrl) }}">&gt; {{ page_data.pdfLink }}_</a></p>{% endif %}
   <p><a class="go" href="{{ '/research/' | rel(siteUrl) }}">&gt; {{ page_data.backLink }}_</a></p>
 </div></section>

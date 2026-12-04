@@ -1,8 +1,8 @@
 ---
 permalink: /newsroom/standards/index.html
 eleventyComputed:
-  title: "{{ data.newsroom.standards.title }}"
-  description: "{{ data.newsroom.standards.description }}"
+  title: "{{ data.newsroom.standards.title | safe }}"
+  description: "{{ data.newsroom.standards.description | safe }}"
 ---
 {% from "src/newsroom/_partials/blocks.njk" import tips %}
 {% set page_data = data.newsroom.standards %}

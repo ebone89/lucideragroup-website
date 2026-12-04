@@ -1,8 +1,8 @@
 ---
 permalink: /strategies/services/index.html
 eleventyComputed:
-  title: "{{ data.strategies.services.title }}"
-  description: "{{ data.strategies.services.description }}"
+  title: "{{ data.strategies.services.title | safe }}"
+  description: "{{ data.strategies.services.description | safe }}"
 ---
 {% from "dots.njk" import leader %}
 {% set page_data = data.strategies.services %}
@@ -16,7 +16,7 @@ eleventyComputed:
   <section id="{{ item.id }}">
     <div class="id">DOSSIER {% if loop.index < 10 %}0{% endif %}{{ loop.index }}</div>
     <h2>{{ item.title }}</h2>
-    {{ (item.short + " " + item.body) | markdown | safe }}
+    {{ (item.short + " " + item.body) | markdown | relHtml(siteUrl) | safe }}
     <div class="ro"><div>{{ item.command }}</div>{% for row in item.readout %}{{ leader(row.label, 16) }} <b>{{ row.value }}</b>{% if not loop.last %}<br>{% endif %}{% endfor %}</div>
   </section>
   {% endfor %}

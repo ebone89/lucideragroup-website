@@ -1,8 +1,8 @@
 ---
 permalink: /technologies/services/index.html
 eleventyComputed:
-  title: "{{ data.technologies.services.title }}"
-  description: "{{ data.technologies.services.description }}"
+  title: "{{ data.technologies.services.title | safe }}"
+  description: "{{ data.technologies.services.description | safe }}"
 ---
 {% set page_data = data.technologies.services %}
 <section class="page-head"><div class="wrap">
@@ -24,7 +24,7 @@ eleventyComputed:
   <section id="{{ item.id }}">
     <div class="id">SERVICE {% if loop.index < 10 %}0{% endif %}{{ loop.index }} / /{{ item.id | upper }}</div>
     <h2>{{ item.title }}</h2>
-    {{ (item.short + "\n\n" + item.body) | markdown | safe }}
+    {{ (item.short + "\n\n" + item.body) | markdown | relHtml(siteUrl) | safe }}
   </section>
   {% endfor %}
   <a class="btn" href="{{ '/contact/' | rel(siteUrl) }}">&gt; {{ page_data.ctaButton }}_</a>

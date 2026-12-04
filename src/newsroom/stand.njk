@@ -1,8 +1,8 @@
 ---
 permalink: /newsroom/stand/index.html
 eleventyComputed:
-  title: "{{ data.newsroom.stand.title }}"
-  description: "{{ data.newsroom.stand.description }}"
+  title: "{{ data.newsroom.stand.title | safe }}"
+  description: "{{ data.newsroom.stand.description | safe }}"
 ---
 {% set page_data = data.newsroom.stand %}
 <section class="page-head"><div class="wrap">

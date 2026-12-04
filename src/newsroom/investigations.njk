@@ -1,8 +1,8 @@
 ---
 permalink: /newsroom/investigations/index.html
 eleventyComputed:
-  title: "{{ data.newsroom.investigations.title }}"
-  description: "{{ data.newsroom.investigations.description }}"
+  title: "{{ data.newsroom.investigations.title | safe }}"
+  description: "{{ data.newsroom.investigations.description | safe }}"
 ---
 {% from "src/newsroom/_partials/blocks.njk" import tips, caseFolder %}
 {% set page_data = data.newsroom.investigations %}

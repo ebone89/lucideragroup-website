@@ -1,8 +1,8 @@
 ---
 permalink: /technologies/contact/index.html
 eleventyComputed:
-  title: "{{ data.technologies.contact.title }}"
-  description: "{{ data.technologies.contact.description }}"
+  title: "{{ data.technologies.contact.title | safe }}"
+  description: "{{ data.technologies.contact.description | safe }}"
 ---
 {% set page_data = data.technologies.contact %}
 <section class="page-head"><div class="wrap">
