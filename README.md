@@ -67,7 +67,7 @@ In the Cloudflare dashboard, create a Worker by importing a Git repository (Work
 
 - Worker name: `lucidera-sites` (it must match `name` in `wrangler.jsonc`)
 - Repository: `ebone89/lucideragroup-website`
-- Production branch: `claude/keen-bell-emsl7a`
+- Production branch: `main`
 - Build command: `npm ci && npm run build`
 - Deploy command: `npx wrangler deploy`
 
