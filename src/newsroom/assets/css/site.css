@@ -11,13 +11,12 @@
 .strip{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:var(--stamp);color:var(--paper);font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.16em;padding:6px 14px;margin-bottom:22px}
 .strip .redact{background:var(--ink);color:var(--ink);letter-spacing:.1em}
 
-.folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
-.folders .folder-wrap{max-width:none;display:flex;flex-direction:column}
+.folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px}
+.folders .folder-wrap{max-width:560px;display:flex;flex-direction:column}
 .folders .tab{align-self:flex-start}
 .folders .folder{flex:1;display:flex;flex-direction:column}
 .folders .folder p{margin-bottom:16px}
 .folders .folder .open{margin-top:auto;align-self:flex-start}
-.folders .folder .stamp{align-self:flex-start}
 .folder .meta b{font-weight:700}
 
 .body-text{max-width:700px}
@@ -142,6 +141,12 @@
 .player-youtube iframe{aspect-ratio:16/9;height:auto}
 
 @media(max-width:680px){
+  .folder{padding:22px 18px 18px}
+  .folder .meta{display:block;padding-right:92px;font-size:11px;line-height:1.5;letter-spacing:.06em}
+  .folder .meta span{display:inline;margin-right:12px}
+  .folder .stamp{position:absolute;top:12px;right:12px;margin:0;font-size:10px;border-width:2px;padding:2px 6px}
+  .folder h3{font-size:19px}
+  .folder p{font-size:14px;line-height:1.5}
   .doc .strip{margin:-24px -20px 0}
   .doc .article-hero{margin:0 -20px;padding:28px 20px}
   .doc .water-split,.doc .balance-grid{grid-template-columns:1fr}
