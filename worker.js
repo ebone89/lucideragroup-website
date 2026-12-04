@@ -90,7 +90,8 @@ async function serveAsset(request, env, url, site, path, mount) {
   const prefix = `/${site}`;
   if (dest.origin !== target.origin || !under(dest.pathname, prefix)) return res;
   const headers = new Headers(res.headers);
-  headers.set('Location', (mount + dest.pathname.slice(prefix.length) || '/') + dest.search);
+  const publicPath = (mount + dest.pathname.slice(prefix.length)).replace(/^\/+/, '/') || '/';
+  headers.set('Location', publicPath + dest.search);
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
 }
 
@@ -184,6 +185,7 @@ async function handleAuth(request, env, url, cfg) {
   const fail = (status, message) => ({
     response: text(message, status, { 'Set-Cookie': stateCookie('', 0), 'Cache-Control': 'no-store' }),
   });
+  if (url.searchParams.has('error')) return fail(400, 'Sign-in was cancelled.');
   const code = url.searchParams.get('code');
   const state = url.searchParams.get('state');
   const expected = readStateCookie(request);
@@ -204,6 +206,7 @@ async function route(request, env, url, cfg) {
   const site = siteForHost(url.hostname, cfg);
   if (!site) return { response: notFound() };
   const path = url.pathname;
+  if (path.includes('//') || path.toLowerCase().includes('%5c')) return { response: notFound() };
 
   if (site !== 'hq') {
     if (under(path, '/admin') || under(path, '/api/auth') || under(path, '/_preview')) return { response: notFound() };

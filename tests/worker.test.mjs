@@ -306,3 +306,39 @@ test('HQ preview path is closed', async () => {
     assert.deepEqual(env.seen, [], path);
   }
 });
+
+test('double-slash and backslash paths never yield a protocol-relative redirect', async () => {
+  const responder = (path) => new Response(null, { status: 307, headers: { Location: path + '/' } });
+  const inputs = ['//evil.example', '///evil.example', '/\\evil.example', '/%5Cevil.example', '/%5cevil.example', '/about//x'];
+  for (const [origin, cfg] of [['https://lucideragroup.com', config], ['https://news.test', newsCfg]]) {
+    for (const input of inputs) {
+      const env = makeEnv(responder);
+      const res = await get(origin + input, env, {}, cfg);
+      assert.equal(res.status, 404, origin + input);
+      assert.equal(res.headers.get('Location'), null, origin + input);
+      assert.deepEqual(env.seen, [], origin + input);
+    }
+  }
+});
+
+test('rewritten Location collapses leading slashes', async () => {
+  const cases = [
+    ['https://lucideragroup.com/x', config, () => '/hq//evil.example/', '/evil.example/'],
+    ['https://news.test/x', newsCfg, () => '/newsroom///evil.example/', '/evil.example/'],
+    ['https://lucideragroup.com/_preview/newsroom/x', config, () => '/newsroom//evil.example/', '/_preview/newsroom//evil.example/'],
+  ];
+  for (const [url, cfg, loc, expected] of cases) {
+    const env = makeEnv(() => new Response(null, { status: 307, headers: { Location: loc() } }));
+    const res = await get(url, env, {}, cfg);
+    assert.equal(res.headers.get('Location'), expected, url);
+  }
+});
+
+test('callback with an error parameter is 400 with fixed text', async () => {
+  const env = makeEnv();
+  stubGitHub({ access_token: 'tok' });
+  const res = await get('https://lucideragroup.com/api/auth/callback?error=access_denied&error_description=RAW-MARKER&state=abc', env, { headers: { Cookie: 'decap_oauth_state=abc' } });
+  assert.equal(res.status, 400);
+  assert.equal(await res.text(), 'Sign-in was cancelled.');
+  assert.equal(githubCalls.length, 0);
+});
