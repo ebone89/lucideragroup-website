@@ -297,10 +297,9 @@ class CheckSitesTest(unittest.TestCase):
         self.write_src("src/d.css", "/* a - b == c */\n")
         self.assertClean()
 
-    def test_banner_rule_skips_legacy_trees(self):
-        self.write_src("sites/newsroom/assets/css/site.css", f"/* {DIVIDER_EQ} */\n")
+    def test_banner_rule_covers_root_assets(self):
         self.write_src("assets/css/styles.css", f"/* {DIVIDER_BOX} */\n")
-        self.assertClean()
+        self.assertRule("banner-comment")
 
     def write_cms(self, collections):
         self.write("hq/admin/config.yml", json.dumps({"backend": {"name": "test-repo"}, "collections": collections}))

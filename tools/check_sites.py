@@ -30,8 +30,6 @@ LOGOS = ["lucid-era-logo-main.png", "lucid-era-detective-mark.png"]
 TEXT_EXT = {".html", ".css", ".js", ".json", ".txt", ".xml", ".svg", ".md", ".njk", ".yml"}
 SOURCE_PATHS = ["src", "content", "worker.js", "README.md"]
 BANNER_EXT = {".js", ".css", ".py", ".njk", ".yml"}
-# Legacy trees deleted at the end of the migration; their replacements under src/ are scanned.
-BANNER_SKIP = ("sites/", "assets/")
 
 DASH_ENTITY = re.compile(r"&(?:mdash|ndash|#8212|#8211|#x2014|#x2013);", re.I)
 BANNER = re.compile("\u2500\u2500|={3,}|-{3,}")
@@ -172,7 +170,7 @@ def run(root: Path) -> list[str]:
         check_text(f, site, f.read_text(encoding="utf-8", errors="replace"), v)
 
     for f in tracked_files(root):
-        if f.suffix.lower() in BANNER_EXT and not f.relative_to(root).as_posix().startswith(BANNER_SKIP):
+        if f.suffix.lower() in BANNER_EXT:
             check_banner(f, f.read_text(encoding="utf-8", errors="replace"), v)
 
     return out

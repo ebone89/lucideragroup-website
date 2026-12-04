@@ -19,8 +19,8 @@ function loadContentData() {
 }
 
 export default function (eleventyConfig) {
-  for (const ignore of ["docs/", "tools/", "tests/", "node_modules/", "README.md", "sites/",
-    "design/", "*.html", "assets/", ".superpowers/", "src/*/_layouts/", "src/*/_partials/",
+  for (const ignore of ["docs/", "tools/", "tests/", "node_modules/", "README.md", ".superpowers/",
+    "src/*/_layouts/", "src/*/_partials/",
     // Included by the investigation layout through custom_template, never built on its own.
     "src/newsroom/east-palatka.njk"]) {
     eleventyConfig.ignores.add(ignore);
