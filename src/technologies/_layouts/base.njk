@@ -7,6 +7,7 @@
 <nav class="site-nav"><div class="wrap">
   <a class="wordmark" href="{{ '/' | rel(siteUrl) }}"><img src="{{ '/assets/images/lucid-era-detective-mark.png' | rel(siteUrl) }}" alt="" width="28" height="28"><div>LUCID_ERA<span>://technologies</span></div></a>
   <ul>
+    <li><a href="{{ (('/' | rel(siteUrl)) | replace('index.html', '')) + '../hq/index.html' if preview else config.hubUrl }}" title="Lucid Era Group headquarters">HQ</a></li>
     <li><a href="{{ '/' | rel(siteUrl) }}"{% if siteUrl == '/' %} aria-current="page"{% endif %}>Home</a></li>
     <li><a href="{{ '/services/' | rel(siteUrl) }}"{% if siteUrl == '/services/' %} aria-current="page"{% endif %}>Services</a></li>
     <li><a href="{{ '/contact/' | rel(siteUrl) }}"{% if siteUrl == '/contact/' %} aria-current="page"{% endif %}>Contact</a></li>

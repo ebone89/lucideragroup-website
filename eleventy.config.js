@@ -56,6 +56,7 @@ export default function (eleventyConfig) {
   });
 
   eleventyConfig.addGlobalData("config", config);
+  eleventyConfig.addGlobalData("preview", process.env.LUCID_PREVIEW === "1");
   eleventyConfig.addGlobalData("data", loadContentData);
   eleventyConfig.addGlobalData("eleventyComputed", {
     // Permalinks put each page under /<site>/ in dist; siteUrl is that URL with the prefix removed.
