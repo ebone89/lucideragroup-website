@@ -42,6 +42,9 @@ export default function (eleventyConfig) {
       eleventyConfig.addPassthroughCopy({ [`content/${site}/uploads`]: `${site}/uploads` });
     }
   }
+  for (const name of ["resize-uploads.js", "cms-init.js"]) {
+    eleventyConfig.addPassthroughCopy({ [`src/admin/${name}`]: `hq/admin/${name}` });
+  }
   // Passthrough copy keeps one destination per source, so the shared files are copied by hand.
   eleventyConfig.on("eleventy.after", ({ directories }) => {
     for (const site of siteKeys) {

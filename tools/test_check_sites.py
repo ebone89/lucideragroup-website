@@ -10,6 +10,8 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_sites  # noqa: E402
 
+REAL_HQ_PAGES = list(check_sites.REQUIRED_PAGES["hq"])
+
 HUB = '<a href="https://lucideragroup.com">A Lucid Era Group company</a>'
 CSS = "body{color:red}\n@media (prefers-reduced-motion: reduce){.cursor{animation:none}}\n"
 LOGOS = ["lucid-era-logo-main.png", "lucid-era-detective-mark.png"]
@@ -299,6 +301,74 @@ class CheckSitesTest(unittest.TestCase):
         self.write_src("sites/newsroom/assets/css/site.css", f"/* {DIVIDER_EQ} */\n")
         self.write_src("assets/css/styles.css", f"/* {DIVIDER_BOX} */\n")
         self.assertClean()
+
+    def write_cms(self, collections):
+        self.write("hq/admin/config.yml", json.dumps({"backend": {"name": "test-repo"}, "collections": collections}))
+
+    def test_admin_pages_required(self):
+        self.assertIn("admin/index.html", REAL_HQ_PAGES)
+        self.assertIn("admin/config.yml", REAL_HQ_PAGES)
+
+    def test_admin_page_needs_no_hub_link(self):
+        # hub-link applies to branch sites only; the admin page lives under hq and has no footer.
+        self.write("hq/admin/resize-uploads.js", "(() => {})();\n")
+        self.write("hq/admin/index.html", page(
+            "Lucid Era Admin",
+            '<script src="resize-uploads.js"></script>\n'
+            '<script src="https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js"></script>',
+            hub=False, up="../"))
+        self.assertClean()
+
+    def test_cms_folder_field_must_be_front_matter_or_documented(self):
+        folder = {"name": "c", "folder": "content/newsroom/commentary",
+                  "fields": [{"name": "title"}, {"name": "body", "widget": "markdown"}]}
+        self.write_cms([folder])
+        self.assertClean()
+        folder["fields"].append({"name": "subtitle"})
+        self.write_cms([folder])
+        self.assertRule("cms-fields")
+        self.write_src("content/newsroom/commentary/a.md", "---\ntitle: A\nsubtitle: B\n---\nText\n")
+        self.assertClean()
+
+    def test_cms_undocumented_folder_flagged(self):
+        self.write_cms([{"name": "x", "folder": "content/hq/notes", "fields": [{"name": "title"}]}])
+        self.assertRule("cms-fields")
+
+    def test_cms_file_fields_match_json_shape(self):
+        self.write_src("content/hq/data/home.json", json.dumps(
+            {"title": "T", "tags": ["a"], "rows": [{"label": "l", "status": "s"}, {"label": "m"}],
+             "tips": {"signal": {"text": "x"}}}))
+        fields = [
+            {"name": "title"},
+            {"name": "tags", "widget": "list", "field": {"name": "tag"}},
+            {"name": "rows", "widget": "list", "fields": [{"name": "label"}, {"name": "status", "required": False}]},
+            {"name": "tips", "widget": "object", "fields": [
+                {"name": "signal", "widget": "object", "fields": [{"name": "text", "widget": "text"}]}]},
+        ]
+        coll = {"name": "p", "files": [{"name": "home", "file": "content/hq/data/home.json", "fields": fields}]}
+        self.write_cms([coll])
+        self.assertClean()
+        broken = {
+            "extra key": fields[:-1],
+            "unused field": fields + [{"name": "kicker", "required": False}],
+            "list subfield": fields[:2] + [{"name": "rows", "widget": "list", "fields": [{"name": "label"}]}] + fields[3:],
+            "required in some items": fields[:2] + [{"name": "rows", "widget": "list",
+                                                     "fields": [{"name": "label"}, {"name": "status"}]}] + fields[3:],
+            "scalar for object": fields[:3] + [{"name": "tips"}],
+        }
+        for case, bad in broken.items():
+            with self.subTest(case=case):
+                coll["files"][0]["fields"] = bad
+                self.write_cms([coll])
+                self.assertRule("cms-fields")
+
+    def test_cms_missing_data_file_flagged(self):
+        self.write_cms([{"name": "p", "files": [{"name": "x", "file": "content/hq/data/none.json", "fields": []}]}])
+        self.assertRule("cms-fields")
+
+    def test_cms_unreadable_config_flagged(self):
+        self.write("hq/admin/config.yml", "backend:\n  name: github\n")
+        self.assertRule("cms-fields")
 
 
 if __name__ == "__main__":

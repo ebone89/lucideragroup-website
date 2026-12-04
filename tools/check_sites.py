@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Built paths under dist/<site>/; each site task adds its pages here.
 REQUIRED_PAGES = {
-    "hq": ["index.html", "about/index.html", "mission/index.html"],
+    "hq": ["index.html", "about/index.html", "mission/index.html", "admin/index.html", "admin/config.yml"],
     "technologies": ["index.html", "services/index.html", "contact/index.html"],
     "strategies": ["index.html", "services/index.html", "contact/index.html", "research/index.html"],
     "newsroom": ["index.html", "investigations/index.html", "investigations/east-palatka/index.html",
@@ -38,6 +38,17 @@ BANNER = re.compile("\u2500\u2500|={3,}|-{3,}")
 # Title used by temporary draft fixtures; seeing it in dist means a draft was published.
 DRAFT_MARKER = "DRAFT-FIXTURE"
 EMPTY_VALUE = re.compile(r"\bundefined\b|Invalid Date|>\s*null\s*<")
+
+CMS_CONFIG = "dist/hq/admin/config.yml"
+# Front matter fields the templates read; a folder with no entries yet is checked against this list.
+DOCUMENTED_FIELDS = {
+    "content/newsroom/investigations": ["title", "date", "updated", "case_number", "location", "tags",
+                                        "status", "summary", "sources", "draft", "custom_template"],
+    "content/newsroom/commentary": ["title", "date", "summary", "draft"],
+    "content/newsroom/episodes": ["title", "episode", "date", "url", "draft"],
+    "content/strategies/research": ["title", "date", "type", "summary", "pdf", "draft"],
+}
+SCALAR = (str, int, float, bool)
 
 BANNED = [
     ("protonmail", re.compile(r"protonmail", re.I), None),
@@ -153,6 +164,8 @@ def run(root: Path) -> list[str]:
         if DRAFT_MARKER.encode() in f.read_bytes():
             v(f, "draft-leak", f"contains {DRAFT_MARKER}")
 
+    check_cms(root, v)
+
     for f in source_files(root):
         rel = f.relative_to(root).parts
         site = rel[1] if len(rel) > 2 and rel[0] in ("src", "content") and rel[1] in REQUIRED_PAGES else None
@@ -163,6 +176,77 @@ def run(root: Path) -> list[str]:
             check_banner(f, f.read_text(encoding="utf-8", errors="replace"), v)
 
     return out
+
+
+def front_matter_keys(text: str) -> set[str]:
+    m = re.match(r"---\r?\n(.*?)\r?\n---", text, re.S)
+    return set(re.findall(r"^([A-Za-z_][\w-]*)\s*:", m.group(1), re.M)) if m else set()
+
+
+def shape_problems(fields: list, values: list, where: str) -> list[str]:
+    """Compares Decap fields with every object they edit; config.yml is written as JSON, which is YAML."""
+    out = []
+    names = [f.get("name") for f in fields]
+    for value in values:
+        if not isinstance(value, dict):
+            out.append(f"{where or 'file'} is not an object")
+            continue
+        out += [f"{where}{k} has no CMS field" for k in value if k not in names]
+        out += [f"{where}{f['name']} is required but missing" for f in fields
+                if f.get("required", True) and f.get("name") not in value]
+    values = [x for x in values if isinstance(x, dict)]
+    for f in fields:
+        name = f.get("name")
+        present = [x[name] for x in values if name in x]
+        if values and not present:
+            out.append(f"{where}{name} is not in the content")
+            continue
+        widget = f.get("widget", "string")
+        if widget == "object":
+            out += shape_problems(f.get("fields", []), present, f"{where}{name}.")
+        elif widget == "list" and "fields" in f:
+            items = [i for p in present for i in (p if isinstance(p, list) else [p])]
+            if any(not isinstance(p, list) for p in present):
+                out.append(f"{where}{name} is not a list")
+            out += shape_problems(f["fields"], items, f"{where}{name}[].")
+        elif widget == "list":
+            if any(not isinstance(p, list) or not all(isinstance(i, SCALAR) for i in p) for p in present):
+                out.append(f"{where}{name} is not a list of plain values")
+        elif any(not isinstance(p, SCALAR) for p in present):
+            out.append(f"{where}{name} is not a plain value")
+    return out
+
+
+def check_cms(root: Path, v):
+    """cms-fields: every Decap field matches the content it edits."""
+    path = root / CMS_CONFIG
+    if not path.is_file():
+        return
+    try:
+        cms = json.loads(path.read_text(encoding="utf-8"))
+        collections = cms["collections"]
+    except (ValueError, KeyError, TypeError) as e:
+        v(path, "cms-fields", f"unreadable ({e})")
+        return
+    for c in collections:
+        label = c.get("name", "?")
+        if "folder" in c:
+            folder = c["folder"].strip("/")
+            known = set(DOCUMENTED_FIELDS.get(folder, []))
+            for entry in sorted((root / folder).glob("*.md")) if (root / folder).is_dir() else []:
+                known |= front_matter_keys(entry.read_text(encoding="utf-8", errors="replace"))
+            for f in c.get("fields", []):
+                if f.get("name") != "body" and f.get("name") not in known:
+                    v(path, "cms-fields", f"{label}: field {f.get('name')!r} is not front matter in {folder}")
+        for entry in c.get("files", []):
+            data_path = root / entry.get("file", "")
+            try:
+                data = json.loads(data_path.read_text(encoding="utf-8"))
+            except (OSError, ValueError) as e:
+                v(path, "cms-fields", f"{label}: {entry.get('file')} unreadable ({e})")
+                continue
+            for problem in shape_problems(entry.get("fields", []), [data], ""):
+                v(path, "cms-fields", f"{label}/{entry.get('name')}: {problem}")
 
 
 def source_files(root: Path) -> list[Path]:

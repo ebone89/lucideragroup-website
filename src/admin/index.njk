@@ -1,0 +1,20 @@
+---
+permalink: /hq/admin/index.html
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Lucid Era Admin</title>
+<meta name="description" content="Content editor for the Lucid Era Group websites.">
+<link rel="icon" type="image/png" href="{{ '/assets/images/lucid-era-detective-mark.png' | rel(siteUrl) }}">
+</head>
+<body>
+{% if preview %}<script src="repo-files.js"></script>
+{% elif not config.cms.baseUrl %}<script src="cms-init.js"></script>
+{% endif %}<script src="resize-uploads.js"></script>
+<script src="https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js"></script>
+</body>
+</html>
