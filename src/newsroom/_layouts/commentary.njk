@@ -1,0 +1,14 @@
+---
+layout: newsroom/_layouts/base.njk
+---
+{% set page_data = data.newsroom.commentary %}
+<section class="page-head"><div class="wrap">
+  <div class="kicker"><span class="label-tag">Commentary</span>{% if date %} / {{ date | readableDate | upper }}{% endif %}</div>
+  <h1>{{ title }}</h1>
+  {% if summary %}<p>{{ summary }}</p>{% endif %}
+</div></section>
+
+<section class="sec"><div class="wrap prose">
+  {{ content | relHtml(siteUrl) | safe }}
+  <p><a class="go" href="{{ '/commentary/' | rel(siteUrl) }}">&gt; {{ page_data.backLink }}_</a></p>
+</div></section>

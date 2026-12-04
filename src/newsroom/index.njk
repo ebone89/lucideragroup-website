@@ -1,0 +1,40 @@
+---
+permalink: /newsroom/index.html
+eleventyComputed:
+  title: "{{ data.newsroom.home.title }}"
+  description: "{{ data.newsroom.home.description }}"
+---
+{% from "dots.njk" import leader %}
+{% from "src/newsroom/_partials/blocks.njk" import tips, caseFolder %}
+{% set home = data.newsroom.home %}
+<section class="hero"><div class="wrap">
+  <img src="{{ '/assets/images/lucid-era-logo-main.png' | rel(siteUrl) }}" alt="Lucid Era Media logo" width="240" height="240">
+  <div>
+    <div class="kicker">{{ home.kicker }}</div>
+    <h1>{{ home.headLead }} <em>{{ home.headEm }}</em> {{ home.headTail }}<span class="cursor"></span></h1>
+    <p>{{ home.intro }}</p>
+    <div class="readout"><div>{{ home.readoutCommand }}</div>{% for line in home.readout %}{{ leader(line.label, 18) }} <b>{{ line.status }}</b>{% if not loop.last %}<br>{% endif %}{% endfor %}</div>
+  </div>
+</div></section>
+
+<section class="sec" id="latest"><div class="wrap">
+  <h2>// {{ home.latestHeading }}</h2>
+  <div class="rule" aria-hidden="true">{{ rule }}</div>
+  {% if collections.investigations.length %}
+  {{ caseFolder(collections.investigations[0], data.newsroom.investigations.openLink, siteUrl) }}
+  {% else %}
+  <p class="empty">{{ home.latestEmpty }}</p>
+  {% endif %}
+</div></section>
+
+<section class="sec" id="media"><div class="wrap">
+  <h2>// {{ home.mediaHeading }}</h2>
+  <div class="rule" aria-hidden="true">{{ rule }}</div>
+  <div class="grid">
+    {% for card in home.mediaCards %}
+    <a class="card" href="{{ card.href | rel(siteUrl) }}"><div class="id">{{ card.id }}</div><h3>{{ card.title }}</h3><p>{{ card.text }}</p><span class="go">&gt; {{ card.link }}_</span></a>
+    {% endfor %}
+  </div>
+</div></section>
+
+{{ tips("tips", home.tipsHeading, home.tipsIntro, home.tips, rule) }}

@@ -1,0 +1,19 @@
+---
+layout: newsroom/_layouts/base.njk
+---
+{% set page_data = data.newsroom.media %}
+{% set player = url | embedFor %}
+<section class="page-head"><div class="wrap">
+  <div class="kicker">EPISODE {% if episode < 10 %}0{% endif %}{{ episode }}{% if date %} / {{ date | readableDate | upper }}{% endif %}</div>
+  <h1>{{ title }}</h1>
+</div></section>
+
+<section class="sec"><div class="wrap prose">
+  {% if player %}
+  <div class="player player-{{ player.provider }}"><iframe src="{{ player.src }}" title="{{ title }}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+  {% elif url and url.startsWith("https://") %}
+  <p><a class="btn" href="{{ url }}">&gt; {{ page_data.listenLink }}_</a></p>
+  {% endif %}
+  {{ content | relHtml(siteUrl) | safe }}
+  <p><a class="go" href="{{ '/media/' | rel(siteUrl) }}">&gt; {{ page_data.backLink }}_</a></p>
+</div></section>

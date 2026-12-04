@@ -1,0 +1,48 @@
+---
+layout: newsroom/_layouts/base.njk
+---
+{% set page_data = data.newsroom.investigations %}
+{% if custom_template and r/^[a-z0-9-]+\.njk$/.test(custom_template) %}
+{% include "src/newsroom/" + custom_template %}
+{% else %}
+<main>
+<article class="doc article">
+  <div class="strip"><span>DECLASSIFIED</span><span class="redact" aria-hidden="true">CLASSIFIED</span><span>PUBLIC RECORD</span></div>
+
+  <header class="article-hero">
+    <div class="article-kicker">Investigative Report{% if location %} &bull; {{ location }}{% endif %}</div>
+    {% if tags and tags.length %}
+    <div class="article-tags">
+      {% for tag in tags %}<span>{{ tag }}</span>{% endfor %}
+    </div>
+    {% endif %}
+    <h1>{{ title }}</h1>
+    {% if summary %}<p class="article-hero-sub">{{ summary }}</p>{% endif %}
+    <div class="article-byline">
+      <span>By Lucid Era Media</span>
+      {% if date %}<span>Published {{ date | readableDate }}</span>{% endif %}
+      {% if updated and (updated | readableDate) %}<span>Updated {{ updated | readableDate }}</span>{% endif %}
+      {% if case_number %}<span>Case CASE-{{ case_number }}</span>{% endif %}
+      {% if status %}<span>Status: {{ status }}</span>{% endif %}
+    </div>
+  </header>
+
+  <div class="article-body">
+    <a href="{{ '/investigations/' | rel(siteUrl) }}" class="back-link">&#8592; {{ page_data.backLink }}</a>
+    <div class="article-content">
+      {{ content | relHtml(siteUrl) | safe }}
+      {% if sources and sources.length %}
+      <div class="methodology-note">
+        <strong>{{ page_data.sourcesHeading }}</strong>
+        <ul class="sources">
+          {% for source in sources %}
+          <li>{% if source.url and (source.url.startsWith('https://') or source.url.startsWith('http://') or source.url.startsWith('/')) %}<a href="{{ source.url | rel(siteUrl) }}">{{ source.label or source.url }}</a>{% else %}{{ source.label }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</article>
+</main>
+{% endif %}

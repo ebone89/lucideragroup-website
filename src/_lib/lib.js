@@ -65,6 +65,12 @@ export function embedFor(url) {
   return null;
 }
 
+// Markdown from the CMS links pages as /path/; this makes those links relative like the rel filter.
+export function relHtml(html, pageUrl, opts = {}) {
+  return String(html == null ? "" : html).replace(/(\s(?:href|src)=")(\/[^"]*)"/g,
+    (match, attr, target) => `${attr}${rel(target, pageUrl, opts)}"`);
+}
+
 const dateFormat = new Intl.DateTimeFormat("en-US", {
   year: "numeric", month: "long", day: "numeric", timeZone: "UTC",
 });
@@ -74,6 +80,14 @@ export function readableDate(date) {
   if (date == null || date === "") return "";
   const d = date instanceof Date ? date : new Date(date);
   return Number.isNaN(d.getTime()) ? "" : dateFormat.format(d);
+}
+
+const monthFormat = new Intl.DateTimeFormat("en-US", { year: "numeric", month: "long", timeZone: "UTC" });
+
+export function monthYear(date) {
+  if (date == null || date === "") return "";
+  const d = date instanceof Date ? date : new Date(date);
+  return Number.isNaN(d.getTime()) ? "" : monthFormat.format(d);
 }
 
 export function markdown(text) {

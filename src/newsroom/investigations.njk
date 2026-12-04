@@ -1,0 +1,60 @@
+---
+permalink: /newsroom/investigations/index.html
+eleventyComputed:
+  title: "{{ data.newsroom.investigations.title }}"
+  description: "{{ data.newsroom.investigations.description }}"
+---
+{% from "src/newsroom/_partials/blocks.njk" import tips, caseFolder %}
+{% set page_data = data.newsroom.investigations %}
+<section class="page-head"><div class="wrap">
+  <div class="kicker">{{ page_data.kicker }}</div>
+  <h1>{{ page_data.heading }}</h1>
+  <p>{{ page_data.intro }}</p>
+</div></section>
+
+<section class="sec" id="published"><div class="wrap">
+  <h2>// {{ page_data.publishedHeading }}</h2>
+  <div class="rule" aria-hidden="true">{{ rule }}</div>
+  {% if collections.investigations.length %}
+  <div class="folders">
+  {% for entry in collections.investigations %}
+  {{ caseFolder(entry, page_data.openLink, siteUrl) }}
+  {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">{{ page_data.emptyText }}</p>
+  {% endif %}
+</div></section>
+
+<section class="sec" id="method"><div class="wrap">
+  <h2>// {{ page_data.methodHeading }}</h2>
+  <div class="rule" aria-hidden="true">{{ rule }}</div>
+  <div class="body-text">
+    {{ page_data.method | markdown | relHtml(siteUrl) | safe }}
+  </div>
+</div></section>
+
+<section class="sec" id="lab"><div class="wrap">
+  <h2>// {{ page_data.labHeading }}</h2>
+  <div class="rule" aria-hidden="true">{{ rule }}</div>
+  <div class="body-text">
+    <p>{{ page_data.labIntro }}</p>
+  </div>
+  <div class="grid" style="margin-top:8px">
+    {% for check in page_data.labChecks %}
+    <div class="panel"><div class="id">CHECK {% if loop.index < 10 %}0{% endif %}{{ loop.index }}</div><h3>{{ check.title }}</h3><p>{{ check.text }}</p></div>
+    {% endfor %}
+  </div>
+  <div class="note-line">{{ page_data.labClosing | markdown | relHtml(siteUrl) | safe }}</div>
+</div></section>
+
+<section class="sec" id="records"><div class="wrap">
+  <h2>// {{ page_data.recordsHeading }}</h2>
+  <div class="rule" aria-hidden="true">{{ rule }}</div>
+  <div class="body-text">
+    {{ page_data.records | markdown | relHtml(siteUrl) | safe }}
+  </div>
+  <p style="margin-top:6px"><a class="btn" href="mailto:ethan@lucideragroup.com?subject=Public%20records%20question">&gt; {{ page_data.recordsButton }}_</a></p>
+</div></section>
+
+{{ tips("tips", page_data.tipsHeading, "", data.newsroom.home.tips, rule) }}

@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { rel, isPublished, embedFor, readableDate, markdown, md } from "./src/_lib/lib.js";
+import { rel, relHtml, isPublished, embedFor, readableDate, monthYear, markdown, md } from "./src/_lib/lib.js";
 
 const config = JSON.parse(fs.readFileSync("sites.config.json", "utf8"));
 const siteKeys = Object.keys(config.sites);
@@ -20,7 +20,9 @@ function loadContentData() {
 
 export default function (eleventyConfig) {
   for (const ignore of ["docs/", "tools/", "tests/", "node_modules/", "README.md", "sites/",
-    "design/", "*.html", "assets/", ".superpowers/", "src/*/_layouts/"]) {
+    "design/", "*.html", "assets/", ".superpowers/", "src/*/_layouts/", "src/*/_partials/",
+    // Included by the investigation layout through custom_template, never built on its own.
+    "src/newsroom/east-palatka.njk"]) {
     eleventyConfig.ignores.add(ignore);
   }
 
@@ -66,11 +68,20 @@ export default function (eleventyConfig) {
       .filter((item) => isPublished(item.data))
       .sort((a, b) => b.date - a.date));
 
+  for (const name of ["investigations", "commentary", "episodes"]) {
+    eleventyConfig.addCollection(name, (api) =>
+      api.getFilteredByGlob(`content/newsroom/${name}/*.md`)
+        .filter((item) => isPublished(item.data))
+        .sort((a, b) => b.date - a.date));
+  }
+
   const explicitIndex = process.env.LUCID_PREVIEW === "1";
   eleventyConfig.addFilter("rel", (target, pageUrl) => rel(target, pageUrl, { explicitIndex }));
+  eleventyConfig.addFilter("relHtml", (html, pageUrl) => relHtml(html, pageUrl, { explicitIndex }));
   eleventyConfig.addFilter("isPublished", isPublished);
   eleventyConfig.addFilter("embedFor", embedFor);
   eleventyConfig.addFilter("readableDate", readableDate);
+  eleventyConfig.addFilter("monthYear", monthYear);
   eleventyConfig.addFilter("markdown", markdown);
   eleventyConfig.setLibrary("md", md);
 

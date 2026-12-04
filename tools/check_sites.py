@@ -17,7 +17,8 @@ REQUIRED_PAGES = {
     "hq": ["index.html", "about/index.html"],
     "technologies": ["index.html", "services/index.html", "contact/index.html"],
     "strategies": ["index.html", "services/index.html", "contact/index.html", "research/index.html"],
-    "newsroom": [],
+    "newsroom": ["index.html", "investigations/index.html", "investigations/east-palatka/index.html",
+                 "commentary/index.html", "media/index.html", "stand/index.html", "standards/index.html"],
 }
 BRANCHES = ["technologies", "strategies", "newsroom"]
 BRANCH_TOKENS = {
@@ -34,6 +35,8 @@ BANNER_SKIP = ("sites/", "assets/")
 
 DASH_ENTITY = re.compile(r"&(?:mdash|ndash|#8212|#8211|#x2014|#x2013);", re.I)
 BANNER = re.compile("\u2500\u2500|={3,}|-{3,}")
+# Title used by temporary draft fixtures; seeing it in dist means a draft was published.
+DRAFT_MARKER = "DRAFT-FIXTURE"
 EMPTY_VALUE = re.compile(r"\bundefined\b|Invalid Date|>\s*null\s*<")
 
 BANNED = [
@@ -144,6 +147,11 @@ def run(root: Path) -> list[str]:
             check_site_text(f, site, text, v)
             if f.suffix.lower() == ".html":
                 check_html(f, site, sdir, text, titles, v, hub_url, preview_prefixes)
+
+    dist = root / "dist"
+    for f in sorted(p for p in dist.rglob("*") if p.is_file()) if dist.is_dir() else []:
+        if DRAFT_MARKER.encode() in f.read_bytes():
+            v(f, "draft-leak", f"contains {DRAFT_MARKER}")
 
     for f in source_files(root):
         rel = f.relative_to(root).parts

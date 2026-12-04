@@ -1,0 +1,26 @@
+{% macro tips(id, heading, intro, tips, rule) %}
+<section class="sec" id="{{ id }}"><div class="wrap">
+  <h2>// {{ heading }}</h2>
+  <div class="rule" aria-hidden="true">{{ rule }}</div>
+  {% if intro %}<p style="max-width:640px;margin-bottom:22px">{{ intro }}</p>{% endif %}
+  <div class="grid">
+    <div class="panel"><div class="id">CHANNEL 01</div><h3>{{ tips.signal.title }}</h3><p>{{ tips.signal.text }}</p><p class="handle">ecb.77</p></div>
+    <div class="panel"><div class="id">CHANNEL 02</div><h3>{{ tips.email.title }}</h3><p>{{ tips.email.text }}</p><p><a href="mailto:ethan@lucideragroup.com">ethan@lucideragroup.com</a></p></div>
+    <div class="panel"><div class="id">CHANNEL 03</div><h3>{{ tips.records.title }}</h3><p>{{ tips.records.text }}</p></div>
+  </div>
+  <p style="margin-top:18px;max-width:640px">{{ tips.closing }}</p>
+</div></section>
+{% endmacro %}
+
+{% macro caseFolder(entry, openLink, siteUrl) %}
+  <div class="folder-wrap">
+    <span class="tab">CASE NO. {{ entry.data.case_number }}</span>
+    <div class="folder">
+      <div class="stamp">PUBLISHED</div>
+      <div class="meta"><span><b>FILED:</b> {{ entry.data.date | monthYear | upper }}</span>{% if entry.data.location %}<span><b>LOCATION:</b> {{ entry.data.location | upper }}</span>{% endif %}{% if entry.data.status %}<span><b>STATUS:</b> {{ entry.data.status | upper }}</span>{% endif %}</div>
+      <h3>{{ entry.data.title }}</h3>
+      {% if entry.data.summary %}<p>{{ entry.data.summary }}</p>{% endif %}
+      <a class="open" href="{{ ('/investigations/' + entry.fileSlug + '/') | rel(siteUrl) }}">&gt; {{ openLink }}_</a>
+    </div>
+  </div>
+{% endmacro %}

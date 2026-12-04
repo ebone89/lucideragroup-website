@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include "head.njk" %}
+</head>
+<body>
+<nav class="site-nav"><div class="wrap">
+  <a class="wordmark" href="{{ '/' | rel(siteUrl) }}"><img src="{{ '/assets/images/lucid-era-detective-mark.png' | rel(siteUrl) }}" alt="" width="28" height="28"><div>LUCID_ERA<span>://newsroom</span></div></a>
+  <ul>
+    <li><a href="{{ '/investigations/' | rel(siteUrl) }}"{% if siteUrl and siteUrl.startsWith('/investigations/') %} aria-current="page"{% endif %}>Investigations</a></li>
+    <li><a href="{{ '/commentary/' | rel(siteUrl) }}"{% if siteUrl and siteUrl.startsWith('/commentary/') %} aria-current="page"{% endif %}>Commentary</a></li>
+    <li><a href="{{ '/media/' | rel(siteUrl) }}"{% if siteUrl and siteUrl.startsWith('/media/') %} aria-current="page"{% endif %}>Media</a></li>
+    <li><a href="{{ '/stand/' | rel(siteUrl) }}"{% if siteUrl == '/stand/' %} aria-current="page"{% endif %}>What we stand for</a></li>
+    <li><a href="{{ '/standards/' | rel(siteUrl) }}"{% if siteUrl == '/standards/' %} aria-current="page"{% endif %}>Standards</a></li>
+  </ul>
+</div></nav>
+
+{{ content | safe }}
+
+<footer class="site-footer"><div class="wrap">
+  <img src="{{ '/assets/images/lucid-era-detective-mark.png' | rel(siteUrl) }}" alt="" width="22" height="22">LUCID ERA MEDIA &nbsp;//&nbsp; PALATKA, FL &nbsp;//&nbsp; <a href="mailto:ethan@lucideragroup.com">ethan@lucideragroup.com</a><br>
+  <a href="https://lucideragroup.com">A Lucid Era Group company</a>
+</div></footer>
+</body>
+</html>

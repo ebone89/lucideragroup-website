@@ -266,6 +266,12 @@ class CheckSitesTest(unittest.TestCase):
         self.write("newsroom/index.html", page("N", "<p>nullify the undefinable</p>"))
         self.assertClean()
 
+    def test_draft_marker_in_dist_flagged(self):
+        self.write("newsroom/media/index.html", page("E", "<h1>DRAFT-FIXTURE</h1>", up="../"))
+        self.assertRule("draft-leak")
+        self.write("newsroom/media/index.html", page("E", "<h1>Episode</h1>", up="../"))
+        self.assertClean()
+
     def test_banner_comment_flagged_per_language(self):
         cases = {
             "src/a.js": f"// {DIVIDER_EQ} Section {DIVIDER_EQ}\nconst a = 1;\n",

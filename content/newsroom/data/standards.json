@@ -1,0 +1,36 @@
+{
+  "title": "Standards and Disclosure | Lucid Era Media",
+  "description": "How Lucid Era Media works: public sources, documented methods, labeled commentary, corrections, the client firewall, who runs the newsroom, and how to send tips.",
+  "kicker": "STANDARDS AND DISCLOSURE",
+  "heading": "We show our work.",
+  "intro": "Lucid Era Media is an independent accountability newsroom based in Putnam County, Florida. Lucid Era Investigations is our reporting section. These are the rules we hold ourselves to.",
+  "sections": [
+    {
+      "heading": "OUR PRINCIPLES",
+      "body": "",
+      "panels": [
+        { "label": "PRINCIPLE 01", "title": "Public sources only", "text": "Every factual claim is sourced from public records, government filings, or documented public statements. No anonymous allegations without corroboration." },
+        { "label": "PRINCIPLE 02", "title": "Show your work", "text": "Methodology is documented and defensible. We cite sources, explain our process, and welcome scrutiny of our findings." },
+        { "label": "PRINCIPLE 03", "title": "No advertising", "text": "Lucid Era Media carries no paid advertising and accepts no money from the people or entities we cover. Independence is non-negotiable." },
+        { "label": "PRINCIPLE 04", "title": "Community first", "text": "Our coverage puts the perspectives of working people, renters, and underserved communities ahead of institutional PR." }
+      ]
+    },
+    {
+      "heading": "REPORTING VERSUS COMMENTARY",
+      "body": "",
+      "panels": [
+        { "label": "LABEL: REPORTING", "title": "What the record shows", "text": "Reporting is sourced and documented. Each claim is tagged Verified (primary source document), Reported (credible news coverage), or Inferred (a conclusion from verified facts we have not independently confirmed)." },
+        { "label": "LABEL: COMMENTARY", "title": "What we think about it", "text": "Commentary is opinion, written from the openly progressive values on our [what we stand for](/stand/) page. It is labeled as commentary at the top, every time." }
+      ]
+    },
+    {
+      "heading": "CORRECTIONS",
+      "body": "When we get something wrong, we fix it and say so. Corrections are noted on the piece itself, with the date and what changed. We do not quietly edit a mistake away.\n\nTo report an error, email [ethan@lucideragroup.com](mailto:ethan@lucideragroup.com?subject=Correction) and put the article title in the subject line. Tell us what is wrong and, if you can, point us to the record that shows it."
+    }
+  ],
+  "firewallNote": "Lucid Era Media is one of three companies under Lucid Era Group. The other two, Lucid Era Technologies and Lucid Era Strategies, take paying clients. This newsroom does not cover them, and their clients have no say in what we publish.",
+  "whoHeading": "WHO RUNS IT",
+  "who": "Lucid Era Media is founded and edited by Ethan Bradley in Palatka, Florida. Ethan also runs Lucid Era Group and its other two companies, which is why the firewall above exists and why we disclose any connection to a subject.",
+  "contactHeading": "CONTACT AND TIPS",
+  "contactIntro": "For general questions, corrections, and public records or sourcing questions about a specific investigation, email us and include the article title in the subject line. For tips, use whichever channel you trust most."
+}

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { rel, isPublished, embedFor, readableDate, markdown } from "../src/_lib/lib.js";
+import { rel, relHtml, isPublished, embedFor, readableDate, monthYear, markdown } from "../src/_lib/lib.js";
 
 test("rel makes site-root paths relative to the page", () => {
   assert.equal(rel("/investigations/", "/"), "investigations/");
@@ -57,4 +57,22 @@ test("readableDate formats in UTC", () => {
 test("markdown renders formatting and escapes raw HTML", () => {
   assert.match(markdown("**a**"), /<strong>a<\/strong>/);
   assert.doesNotMatch(markdown("<script>x</script>"), /<script>/);
+});
+
+test("relHtml makes root-relative href and src values relative", () => {
+  const html = '<p><a href="/stand/">a</a> <img src="/uploads/x.png" alt=""> <a href="mailto:e@x">m</a> ' +
+    '<a href="https://x.test/">x</a> <a href="//cdn.test/">c</a></p>';
+  assert.equal(relHtml(html, "/standards/"),
+    '<p><a href="../stand/">a</a> <img src="../uploads/x.png" alt=""> <a href="mailto:e@x">m</a> ' +
+    '<a href="https://x.test/">x</a> <a href="//cdn.test/">c</a></p>');
+  assert.equal(relHtml('<a href="/stand/">a</a>', "/standards/", { explicitIndex: true }),
+    '<a href="../stand/index.html">a</a>');
+  assert.equal(relHtml(undefined, "/"), "");
+});
+
+test("monthYear formats month and year in UTC, empty for missing dates", () => {
+  assert.equal(monthYear("2026-04-01"), "April 2026");
+  assert.equal(monthYear(new Date("2026-04-29")), "April 2026");
+  assert.equal(monthYear(undefined), "");
+  assert.equal(monthYear("not a date"), "");
 });

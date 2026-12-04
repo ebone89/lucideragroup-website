@@ -1,0 +1,49 @@
+{
+  "title": "Lucid Era Media | Investigations and Commentary from Putnam County",
+  "description": "Lucid Era Media is an independent, openly progressive newsroom in Palatka, Florida. Sourced investigations, labeled commentary, and a secure tip line.",
+  "kicker": "PUTNAM COUNTY, FLORIDA",
+  "headLead": "Accountability journalism for the",
+  "headEm": "Azalea City",
+  "headTail": "and beyond",
+  "intro": "Lucid Era Media investigates local power, public spending, and the systems shaping life in Northeast Florida. Our reporting is sourced from public records and documented methodology. Our commentary is labeled as commentary.",
+  "readoutCommand": "$ status --newsroom",
+  "readout": [
+    { "label": "investigations", "status": "ACTIVE" },
+    { "label": "media", "status": "COMING SOON" },
+    { "label": "tip line", "status": "OPEN" }
+  ],
+  "latestHeading": "LATEST INVESTIGATION",
+  "latestEmpty": "No investigations published yet.",
+  "mediaHeading": "PODCAST AND COMMENTARY",
+  "mediaCards": [
+    {
+      "id": "FILE M-01 / SHOW",
+      "title": "The podcast",
+      "text": "Conversations about local power, public money, and the people it affects. Episodes are coming soon.",
+      "link": "about the show",
+      "href": "/media/"
+    },
+    {
+      "id": "FILE M-02 / COMMENTARY",
+      "title": "Commentary",
+      "text": "We are openly progressive, and we say so up front. Opinion pieces are labeled as commentary and kept apart from reporting.",
+      "link": "what we stand for",
+      "href": "/stand/"
+    },
+    {
+      "id": "FILE M-03 / STANDARDS",
+      "title": "How we work",
+      "text": "Public sources, documented methods, no advertising, and a firewall between this newsroom and the other Lucid Era companies.",
+      "link": "read our standards",
+      "href": "/standards/"
+    }
+  ],
+  "tipsHeading": "GOT A TIP?",
+  "tipsIntro": "If you have documents, records, or firsthand knowledge of wrongdoing in Putnam County, we want to hear from you.",
+  "tips": {
+    "signal": { "title": "Signal", "text": "For sensitive documents or conversations, message us on Signal." },
+    "email": { "title": "Email", "text": "For documents, questions, and anything that is not sensitive." },
+    "records": { "title": "Public records", "text": "Know of a records request we should file? Point us toward it. Florida's Sunshine Law is a powerful tool and we use it." },
+    "closing": "All sources are protected. You decide how much to share. Signal is the safer choice for anything that could identify you."
+  }
+}

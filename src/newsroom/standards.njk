@@ -1,0 +1,54 @@
+---
+permalink: /newsroom/standards/index.html
+eleventyComputed:
+  title: "{{ data.newsroom.standards.title }}"
+  description: "{{ data.newsroom.standards.description }}"
+---
+{% from "src/newsroom/_partials/blocks.njk" import tips %}
+{% set page_data = data.newsroom.standards %}
+<section class="page-head"><div class="wrap">
+  <div class="strip"><span>DECLASSIFIED</span><span class="redact" aria-hidden="true">CLASSIFIED</span><span>PUBLIC RECORD</span></div>
+  <div class="kicker">{{ page_data.kicker }}</div>
+  <h1>{{ page_data.heading }}</h1>
+  <p>{{ page_data.intro }}</p>
+</div></section>
+
+{% for section in page_data.sections %}
+<section class="sec" id="{{ section.heading | slugify }}"><div class="wrap">
+  <h2>// {{ section.heading }}</h2>
+  <div class="rule" aria-hidden="true">{{ rule }}</div>
+  {% if section.body %}
+  <div class="body-text">
+    {{ section.body | markdown | relHtml(siteUrl) | safe }}
+  </div>
+  {% endif %}
+  {% if section.panels and section.panels.length %}
+  <div class="grid">
+    {% for panel in section.panels %}
+    <div class="panel"><div class="id">{{ panel.label }}</div><h3>{{ panel.title }}</h3>{{ panel.text | markdown | relHtml(siteUrl) | safe }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div></section>
+{% endfor %}
+
+<section class="sec" id="firewall"><div class="wrap">
+  <h2>// THE CLIENT FIREWALL</h2>
+  <div class="rule" aria-hidden="true">{{ rule }}</div>
+  <div class="memo"><strong>MEMO: FIREWALL</strong>Lucid Era Media does not report on anyone who is a client of Lucid Era Group, including clients of Lucid Era Technologies and Lucid Era Strategies. Where any connection to a subject exists, we disclose it.</div>
+  {% if page_data.firewallNote %}
+  <div class="body-text" style="margin-top:22px">
+    <p>{{ page_data.firewallNote }}</p>
+  </div>
+  {% endif %}
+</div></section>
+
+<section class="sec" id="who"><div class="wrap">
+  <h2>// {{ page_data.whoHeading }}</h2>
+  <div class="rule" aria-hidden="true">{{ rule }}</div>
+  <div class="body-text">
+    {{ page_data.who | markdown | relHtml(siteUrl) | safe }}
+  </div>
+</div></section>
+
+{{ tips("contact", page_data.contactHeading, page_data.contactIntro, data.newsroom.home.tips, rule) }}
