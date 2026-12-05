@@ -5,7 +5,7 @@
   "headLead": "Clear, independent reporting on the people, policies, and events that shape our",
   "headEm": "world",
   "headTail": "",
-  "intro": "Lucid Era Newsroom investigates power, public spending, and the systems that shape people's lives. Our reporting is sourced from public records and documented methodology. Our commentary is labeled as commentary.",
+  "intro": "Lucid Era Newsroom investigates the powerful individuals, corporations, institutions, and governments that shape the lives of everyday citizens around the world. Our reporting is based on public records, primary documents, and direct interviews. Sources and methodology for every investigation are available upon request.",
   "readoutCommand": "$ status --newsroom",
   "readout": [
     {
