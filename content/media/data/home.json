@@ -1,0 +1,34 @@
+{
+  "title": "Lucid Era Media | Culture, Gaming, and Entertainment",
+  "description": "Lucid Era Media is a podcast and a YouTube channel about video games, movies, TV, music, and the culture around them. Based in Palatka, Florida.",
+  "kicker": "CULTURE // GAMING // ENTERTAINMENT",
+  "headLead": "Games, culture, and the stories worth talking",
+  "headEm": "about",
+  "intro": "Lucid Era Media is a podcast and a YouTube channel about video games, movies, TV, music, and the culture around them. Conversations, reviews, and deep dives for people who care about this stuff as much as we do.",
+  "readoutCommand": "$ status --media",
+  "readout": [
+    { "label": "podcast", "status": "COMING SOON" },
+    { "label": "youtube", "status": "COMING SOON" }
+  ],
+  "channelsHeading": "CHANNELS",
+  "channels": [
+    {
+      "id": "CH 01 / PODCAST",
+      "title": "The podcast",
+      "text": "Long conversations about games, movies, shows, and whatever else is worth an hour of talking.",
+      "link": "go to the podcast",
+      "href": "/podcast/"
+    },
+    {
+      "id": "CH 02 / YOUTUBE",
+      "title": "The YouTube channel",
+      "text": "Gameplay, reviews, breakdowns, and video versions of the show.",
+      "link": "go to videos",
+      "href": "/videos/"
+    }
+  ],
+  "latestHeading": "LATEST",
+  "contactHeading": "GET IN TOUCH",
+  "contactText": "Want to be a guest, suggest a game or topic, or work with us on a video? Send us an email.",
+  "contactButton": "email lucid era media"
+}

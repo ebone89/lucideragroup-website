@@ -17,13 +17,15 @@ REQUIRED_PAGES = {
     "technologies": ["index.html", "services/index.html", "contact/index.html"],
     "strategies": ["index.html", "services/index.html", "contact/index.html", "research/index.html"],
     "newsroom": ["index.html", "investigations/index.html", "investigations/east-palatka/index.html",
-                 "commentary/index.html", "media/index.html", "stand/index.html", "standards/index.html"],
+                 "commentary/index.html", "stand/index.html", "standards/index.html"],
+    "media": ["index.html", "podcast/index.html", "videos/index.html"],
 }
-BRANCHES = ["technologies", "strategies", "newsroom"]
+BRANCHES = ["technologies", "strategies", "newsroom", "media"]
 BRANCH_TOKENS = {
     "technologies": ["technologies"],
     "strategies": ["strategies"],
-    "newsroom": ["newsroom", "lucideramedia", "lucidera-media"],
+    "newsroom": ["newsroom", "lucideranews", "lucidera-news"],
+    "media": ["_preview/media", "lucideramedia", "lucidera-media"],
 }
 LOGOS = ["lucid-era-logo-main.png", "lucid-era-detective-mark.png"]
 TEXT_EXT = {".html", ".css", ".js", ".json", ".txt", ".xml", ".svg", ".md", ".njk", ".yml"}
@@ -43,7 +45,8 @@ DOCUMENTED_FIELDS = {
     "content/newsroom/investigations": ["title", "date", "updated", "case_number", "location", "tags",
                                         "status", "summary", "sources", "draft", "custom_template"],
     "content/newsroom/commentary": ["title", "date", "summary", "draft"],
-    "content/newsroom/episodes": ["title", "episode", "date", "url", "draft"],
+    "content/media/episodes": ["title", "episode", "date", "url", "draft"],
+    "content/media/videos": ["title", "date", "url", "summary", "draft"],
     "content/strategies/research": ["title", "date", "type", "summary", "pdf", "draft"],
 }
 SCALAR = (str, int, float, bool)

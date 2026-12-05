@@ -1,0 +1,23 @@
+{
+  "title": "Podcast | Lucid Era Media",
+  "description": "The Lucid Era Media podcast: conversations about video games, movies, TV, music, and culture. Episodes are coming soon.",
+  "kicker": "CH 01 / PODCAST",
+  "heading": "The Lucid Era Media podcast",
+  "intro": "Conversations about video games, movies, TV, music, and the culture around them, with friends, guests, and the occasional strong opinion.",
+  "showUrl": "",
+  "showButton": "listen on your podcast app",
+  "statusHeading": "SHOW STATUS",
+  "statusCommand": "$ podcast --list-episodes",
+  "status": [
+    { "label": "episodes", "value": "NONE PUBLISHED YET" },
+    { "label": "first episode", "value": "COMING SOON" }
+  ],
+  "statusNote": "Episodes are coming soon. We will not list anything here until it is real and ready to play.",
+  "episodesHeading": "EPISODES",
+  "episodeLink": "listen and show notes",
+  "listenLink": "Listen",
+  "backLink": "back to the podcast",
+  "contactHeading": "BE ON THE SHOW",
+  "contactText": "Want to be a guest or suggest a topic? Send us an email.",
+  "contactButton": "email the show"
+}

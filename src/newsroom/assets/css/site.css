@@ -138,12 +138,6 @@
 .doc .article-tags span{display:inline-block;background:rgba(29,158,117,0.12);border:1px solid var(--teal-700);color:var(--teal-400);font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:3px 10px;border-radius:2px}
 .doc .methodology-note ul{margin:.5rem 0 0}
 
-.player{margin-bottom:1.5em}
-.player iframe{display:block;width:100%;border:0}
-.player-spotify iframe{height:152px}
-.player-apple iframe{height:175px}
-.player-buzzsprout iframe{height:200px}
-.player-youtube iframe{aspect-ratio:16/9;height:auto}
 
 @media(max-width:680px){
   .folder{padding:22px 18px 18px}

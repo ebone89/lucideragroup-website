@@ -69,7 +69,7 @@ const hq = files("hq_pages", "Headquarters: Pages", "hq", [
     ]),
     str("servicesHeading", "Services heading"),
     list("services", "Service cards", [
-      { name: "site", label: "Links to", widget: "select", options: ["technologies", "strategies", "newsroom"] },
+      { name: "site", label: "Links to", widget: "select", options: ["technologies", "strategies", "newsroom", "media"] },
       str("id", "File label"),
       str("title", "Title"),
       text("text", "Text"),
@@ -249,18 +249,7 @@ const newsroom = [
     draft,
     body("Body"),
   ]),
-  folder("newsroom_episodes", "Newsroom: Episodes", "newsroom", "episodes", [
-    str("title", "Title"),
-    { name: "episode", label: "Episode number", widget: "number", value_type: "int", min: 1 },
-    date("date", "Date"),
-    str("url", "Episode link", {
-      required: false,
-      hint: "Spotify, Apple Podcasts, YouTube, or Buzzsprout episode link. Other https:// links show a Listen button.",
-    }),
-    draft,
-    body("Show notes", { required: false }),
-  ]),
-  files("newsroom_pages", "Newsroom: Home and Media text", "newsroom", [
+  files("newsroom_pages", "Newsroom: Page text", "newsroom", [
     file("newsroom", "home", "Home", [
       ...meta,
       str("kicker", "Kicker"),
@@ -272,12 +261,12 @@ const newsroom = [
       readout("status"),
       str("latestHeading", "Latest investigation heading"),
       str("latestEmpty", "Text when no investigation is published"),
-      str("mediaHeading", "Podcast and commentary heading"),
-      list("mediaCards", "Podcast and commentary cards", [
+      str("moreHeading", "More from the newsroom heading"),
+      list("moreCards", "More from the newsroom cards", [
         str("id", "File label"),
         ...titleText,
         str("link", "Link text"),
-        str("href", "Link target", { pattern: ["^/", "Start with / for a page on this site."], hint: "A page on this site, such as /media/" }),
+        str("href", "Link target", { pattern: ["^/", "Start with / for a page on this site."], hint: "A page on this site, such as /standards/" }),
       ]),
       str("tipsHeading", "Tips heading"),
       text("tipsIntro", "Tips intro"),
@@ -318,29 +307,6 @@ const newsroom = [
       str("readLink", "Read link text"),
       str("backLink", "Back link text on pieces"),
     ]),
-    file("newsroom", "media", "Media and podcast", [
-      ...meta,
-      str("kicker", "Kicker"),
-      str("heading", "Heading"),
-      text("intro", "Intro"),
-      str("statusHeading", "Show status heading"),
-      str("statusCommand", "Show status command"),
-      list("status", "Show status", [str("label", "Label"), str("value", "Value")],
-        { hint: "Shown until the first episode is published." }),
-      text("statusNote", "Show status note"),
-      str("episodesHeading", "Episodes heading"),
-      str("episodeLink", "Episode link text"),
-      str("listenLink", "Listen button text"),
-      str("backLink", "Back link text on episodes"),
-      str("showHeading", "The show heading"),
-      list("segments", "Segments", titleText),
-      str("labelsHeading", "Labels heading"),
-      str("labelsMemoLabel", "Labels memo label"),
-      md("labelsMemo", "Labels memo"),
-      str("contactHeading", "Contact heading"),
-      text("contactText", "Contact text"),
-      str("contactButton", "Contact button"),
-    ]),
   ]),
   files("newsroom_stand", "Newsroom: What We Stand For", "newsroom", [
     file("newsroom", "stand", "What we stand for", [
@@ -375,7 +341,91 @@ const newsroom = [
   ]),
 ];
 
-export const collections = [hq, ...technologies, ...strategies, ...newsroom];
+const mediaSite = [
+  folder("media_episodes", "Media: Podcast episodes", "media", "episodes", [
+    str("title", "Title"),
+    { name: "episode", label: "Episode number", widget: "number", value_type: "int", min: 1 },
+    date("date", "Date"),
+    str("url", "Episode link", {
+      required: false,
+      hint: "Spotify, Apple Podcasts, YouTube, or Buzzsprout episode link. Other https:// links show a Listen button.",
+    }),
+    draft,
+    body("Show notes", { required: false }),
+  ]),
+  folder("media_videos", "Media: Videos", "media", "videos", [
+    str("title", "Title"),
+    date("date", "Date"),
+    str("url", "YouTube link", {
+      required: false,
+      hint: "A YouTube video link. Other https:// links show a Watch button.",
+    }),
+    text("summary", "Summary", { required: false }),
+    draft,
+    body("Description", { required: false }),
+  ]),
+  files("media_pages", "Media: Page text", "media", [
+    file("media", "home", "Home", [
+      ...meta,
+      str("kicker", "Kicker"),
+      str("headLead", "Headline start"),
+      str("headEm", "Headline highlighted words"),
+      text("intro", "Intro"),
+      str("readoutCommand", "Readout command"),
+      readout("status"),
+      str("channelsHeading", "Channels heading"),
+      list("channels", "Channel cards", [
+        str("id", "Label"),
+        ...titleText,
+        str("link", "Link text"),
+        str("href", "Link target", { pattern: ["^/", "Start with / for a page on this site."], hint: "A page on this site, such as /podcast/" }),
+      ]),
+      str("latestHeading", "Latest heading"),
+      str("contactHeading", "Contact heading"),
+      text("contactText", "Contact text"),
+      str("contactButton", "Contact button"),
+    ]),
+    file("media", "podcast", "Podcast", [
+      ...meta,
+      str("kicker", "Kicker"),
+      str("heading", "Heading"),
+      text("intro", "Intro"),
+      str("showUrl", "Show link", { required: false, hint: "Optional. The show's page on Spotify, Apple Podcasts, or another app. Adds a button when set." }),
+      str("showButton", "Show link button"),
+      str("statusHeading", "Show status heading"),
+      str("statusCommand", "Show status command"),
+      list("status", "Show status", [str("label", "Label"), str("value", "Value")],
+        { hint: "Shown until the first episode is published." }),
+      text("statusNote", "Show status note"),
+      str("episodesHeading", "Episodes heading"),
+      str("episodeLink", "Episode link text"),
+      str("listenLink", "Listen button text"),
+      str("backLink", "Back link text on episodes"),
+      str("contactHeading", "Contact heading"),
+      text("contactText", "Contact text"),
+      str("contactButton", "Contact button"),
+    ]),
+    file("media", "videos", "Videos", [
+      ...meta,
+      str("kicker", "Kicker"),
+      str("heading", "Heading"),
+      text("intro", "Intro"),
+      str("channelUrl", "YouTube channel link", { required: false, hint: "Optional. Adds a subscribe button when set." }),
+      str("channelButton", "Channel button"),
+      str("statusHeading", "Channel status heading"),
+      str("statusCommand", "Channel status command"),
+      list("status", "Channel status", [str("label", "Label"), str("value", "Value")],
+        { hint: "Shown until the first video is published." }),
+      text("statusNote", "Channel status note"),
+      str("videosHeading", "Videos heading"),
+      str("videoLink", "Video link text"),
+      str("watchLink", "Watch button text"),
+      str("backLink", "Back link text on videos"),
+    ]),
+  ]),
+];
+
+export const collections = [hq, ...technologies, ...strategies, ...newsroom, ...mediaSite];
 
 export function cmsConfig(config, preview) {
   const backend = preview

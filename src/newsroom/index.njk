@@ -8,7 +8,7 @@ eleventyComputed:
 {% from "src/newsroom/_partials/blocks.njk" import tips, caseFolder %}
 {% set home = data.newsroom.home %}
 <section class="hero hero-home"><div class="wrap">
-  <img src="{{ '/assets/images/lucid-era-logo-main.png' | rel(siteUrl) }}" alt="Lucid Era Media logo" width="240" height="240">
+  <img src="{{ '/assets/images/lucid-era-logo-main.png' | rel(siteUrl) }}" alt="Lucid Era Newsroom logo" width="240" height="240">
   <div>
     <div class="kicker">{{ home.kicker }}</div>
     <h1>{{ home.headLead }} <em>{{ home.headEm }}</em>{% if home.headTail %} {{ home.headTail }}{% endif %}<span class="cursor"></span></h1>
@@ -26,10 +26,10 @@ eleventyComputed:
   {% endif %}
 </div></section>
 
-<section class="sec" id="media"><div class="wrap">
-  <h2>// {{ home.mediaHeading }}</h2>
+<section class="sec" id="more"><div class="wrap">
+  <h2>// {{ home.moreHeading }}</h2>
   <div class="grid">
-    {% for card in home.mediaCards %}
+    {% for card in home.moreCards %}
     <a class="card" href="{{ card.href | rel(siteUrl) }}"><div class="id">{{ card.id }}</div><h3>{{ card.title }}</h3><p>{{ card.text }}</p><span class="go">&gt; {{ card.link }}_</span></a>
     {% endfor %}
   </div>

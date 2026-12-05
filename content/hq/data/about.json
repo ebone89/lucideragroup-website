@@ -2,11 +2,11 @@
   "title": "About Lucid Era Group | Headquarters",
   "description": "About Lucid Era Group: who runs it and what each service does.",
   "kicker": "ABOUT THE GROUP",
-  "heading": "Three services, one",
+  "heading": "Four services, one",
   "headingEm": "standard",
-  "intro": "Lucid Era Group is based in Palatka, Florida. It offers three independent services under one name.",
+  "intro": "Lucid Era Group is based in Palatka, Florida. It offers four independent services under one name.",
   "whoHeading": "// WHO RUNS IT",
-  "whoBefore": "Lucid Era Group is run by Ethan Bradley in Palatka, Florida. He runs the group and each of its three services. The same email reaches all of them: ",
+  "whoBefore": "Lucid Era Group is run by Ethan Bradley in Palatka, Florida. He runs the group and each of its four services. The same email reaches all of them: ",
   "whoAfter": ".",
   "servicesHeading": "// WHAT EACH SERVICE DOES",
   "services": [
@@ -22,8 +22,13 @@
     },
     {
       "id": "FILE 03 / NEWSROOM",
+      "title": "Lucid Era Newsroom",
+      "text": "Lucid Era Newsroom is the group's newsroom. It publishes investigations and commentary. It is openly progressive, and its reporting is sourced and documented. Commentary is labeled as commentary."
+    },
+    {
+      "id": "FILE 04 / MEDIA",
       "title": "Lucid Era Media",
-      "text": "Lucid Era Media is the group's newsroom. It produces investigations, podcast and video work, and commentary. It is openly progressive, and its reporting is sourced and documented. Commentary is labeled as commentary."
+      "text": "Lucid Era Media is the group's culture, gaming, and entertainment brand. It runs a podcast and a YouTube channel about video games, movies, TV, music, and the culture around them. It is separate from the newsroom and does not report the news."
     }
   ]
 }

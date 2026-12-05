@@ -10,7 +10,6 @@
     <li><a href="{{ (('/' | rel(siteUrl)) | replace('index.html', '')) + '../hq/index.html' if preview else config.hubUrl }}" title="Lucid Era Group headquarters">HQ</a></li>
     <li><a href="{{ '/investigations/' | rel(siteUrl) }}"{% if siteUrl and siteUrl.startsWith('/investigations/') %} aria-current="page"{% endif %}>Investigations</a></li>
     <li><a href="{{ '/commentary/' | rel(siteUrl) }}"{% if siteUrl and siteUrl.startsWith('/commentary/') %} aria-current="page"{% endif %}>Commentary</a></li>
-    <li><a href="{{ '/media/' | rel(siteUrl) }}"{% if siteUrl and siteUrl.startsWith('/media/') %} aria-current="page"{% endif %}>Media</a></li>
     <li><a href="{{ '/stand/' | rel(siteUrl) }}"{% if siteUrl == '/stand/' %} aria-current="page"{% endif %}>What we stand for</a></li>
     <li><a href="{{ '/standards/' | rel(siteUrl) }}"{% if siteUrl == '/standards/' %} aria-current="page"{% endif %}>Standards</a></li>
   </ul>
@@ -19,7 +18,7 @@
 {{ content | safe }}
 
 <footer class="site-footer"><div class="wrap">
-  <img src="{{ '/assets/images/lucid-era-detective-mark.png' | rel(siteUrl) }}" alt="" width="22" height="22">LUCID ERA MEDIA &nbsp;//&nbsp; PALATKA, FL &nbsp;//&nbsp; <a href="mailto:ethan@lucideragroup.com">ethan@lucideragroup.com</a><br>
+  <img src="{{ '/assets/images/lucid-era-detective-mark.png' | rel(siteUrl) }}" alt="" width="22" height="22">LUCID ERA NEWSROOM &nbsp;//&nbsp; PALATKA, FL &nbsp;//&nbsp; <a href="mailto:ethan@lucideragroup.com">ethan@lucideragroup.com</a><br>
   <a href="https://lucideragroup.com">A Lucid Era Group company</a>
 </div></footer>
 </body>

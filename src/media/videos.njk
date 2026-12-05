@@ -1,0 +1,31 @@
+---
+permalink: /media/videos/index.html
+eleventyComputed:
+  title: "{{ data.media.videos.title | safe }}"
+  description: "{{ data.media.videos.description | safe }}"
+---
+{% from "dots.njk" import leader %}
+{% set page_data = data.media.videos %}
+<section class="page-head"><div class="wrap">
+  <div class="kicker">{{ page_data.kicker }}</div>
+  <h1>{{ page_data.heading }}</h1>
+  <p>{{ page_data.intro }}</p>
+  {% if page_data.channelUrl and page_data.channelUrl.startsWith("https://") %}<a class="btn" href="{{ page_data.channelUrl }}">&gt; {{ page_data.channelButton }}_</a>{% endif %}
+</div></section>
+
+{% if collections.videos.length %}
+<section class="sec" id="videos"><div class="wrap">
+  <h2>// {{ page_data.videosHeading }}</h2>
+  <div class="grid">
+    {% for entry in collections.videos %}
+    <a class="card" href="{{ ('/videos/' + entry.fileSlug + '/') | rel(siteUrl) }}"><div class="id">VIDEO{% if entry.data.date %} / {{ entry.data.date | readableDate | upper }}{% endif %}</div><h3>{{ entry.data.title }}</h3>{% if entry.data.summary %}<p>{{ entry.data.summary }}</p>{% endif %}<span class="go">&gt; {{ page_data.videoLink }}_</span></a>
+    {% endfor %}
+  </div>
+</div></section>
+{% else %}
+<section class="sec" id="status"><div class="wrap">
+  <h2>// {{ page_data.statusHeading }}</h2>
+  <div class="status"><div>{{ page_data.statusCommand }}</div>{% for row in page_data.status %}{{ leader(row.label, 17) }} <b>{{ row.value }}</b>{% if not loop.last %}<br>{% endif %}{% endfor %}</div>
+  <p class="status-note">{{ page_data.statusNote }}</p>
+</div></section>
+{% endif %}

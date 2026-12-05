@@ -72,9 +72,10 @@ export default function (eleventyConfig) {
       .filter((item) => isPublished(item.data))
       .sort((a, b) => b.date - a.date));
 
-  for (const name of ["investigations", "commentary", "episodes"]) {
+  for (const [site, name] of [["newsroom", "investigations"], ["newsroom", "commentary"],
+    ["media", "episodes"], ["media", "videos"]]) {
     eleventyConfig.addCollection(name, (api) =>
-      api.getFilteredByGlob(`content/newsroom/${name}/*.md`)
+      api.getFilteredByGlob(`content/${site}/${name}/*.md`)
         .filter((item) => isPublished(item.data))
         .sort((a, b) => b.date - a.date));
   }

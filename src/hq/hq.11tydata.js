@@ -19,6 +19,7 @@ export default {
       technologies: siteLink("technologies"),
       strategies: siteLink("strategies"),
       newsroom: siteLink("newsroom"),
+      media: siteLink("media"),
     }),
   },
 };

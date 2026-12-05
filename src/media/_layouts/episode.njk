@@ -1,7 +1,7 @@
 ---
-layout: newsroom/_layouts/base.njk
+layout: media/_layouts/base.njk
 ---
-{% set page_data = data.newsroom.media %}
+{% set page_data = data.media.podcast %}
 {% set player = url | embedFor %}
 <section class="page-head"><div class="wrap">
   <div class="kicker">EPISODE {% if episode < 10 %}0{% endif %}{{ episode }}{% if date %} / {{ date | readableDate | upper }}{% endif %}</div>
@@ -15,5 +15,5 @@ layout: newsroom/_layouts/base.njk
   <p><a class="btn" href="{{ url }}">&gt; {{ page_data.listenLink }}_</a></p>
   {% endif %}
   {{ content | relHtml(siteUrl) | safe }}
-  <p><a class="go" href="{{ '/media/' | rel(siteUrl) }}">&gt; {{ page_data.backLink }}_</a></p>
+  <p><a class="go" href="{{ '/podcast/' | rel(siteUrl) }}">&gt; {{ page_data.backLink }}_</a></p>
 </div></section>

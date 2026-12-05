@@ -26,13 +26,17 @@ function siteCsp(script, frame) {
 
 const CSP_SITE = siteCsp("'self'", "'none'");
 
-const CSP_NEWSROOM = siteCsp(
-  "'self' https://cdn.jsdelivr.net 'unsafe-inline'",
+const CSP_NEWSROOM = siteCsp("'self' https://cdn.jsdelivr.net 'unsafe-inline'", "'none'");
+
+const CSP_MEDIA = siteCsp(
+  "'self'",
   'https://open.spotify.com https://www.youtube-nocookie.com https://embed.podcasts.apple.com https://www.buzzsprout.com',
 );
 
 function cspFor(site) {
-  return site === 'newsroom' ? CSP_NEWSROOM : CSP_SITE;
+  if (site === 'newsroom') return CSP_NEWSROOM;
+  if (site === 'media') return CSP_MEDIA;
+  return CSP_SITE;
 }
 
 const CSP_ADMIN = [
@@ -51,7 +55,7 @@ const LEGACY = {
   '/technologies.html': ['technologies', ''],
   '/investigations.html': ['newsroom', 'investigations/'],
   '/east-palatka-data-center.html': ['newsroom', 'investigations/east-palatka/'],
-  '/media.html': ['newsroom', 'media/'],
+  '/media.html': ['media', ''],
 };
 
 function normalizeHost(host) {

@@ -1,6 +1,6 @@
 {
   "title": "Lucid Era Group | Headquarters",
-  "description": "Lucid Era Group is the Palatka, Florida home of three services: Lucid Era Technologies, Lucid Era Strategies, and Lucid Era Media.",
+  "description": "Lucid Era Group is the Palatka, Florida home of four services: Lucid Era Technologies, Lucid Era Strategies, Lucid Era Newsroom, and Lucid Era Media.",
   "kicker": "PALATKA, FLORIDA",
   "headline": [
     {
@@ -10,6 +10,10 @@
     {
       "lead": "Research and strategic",
       "em": "planning"
+    },
+    {
+      "lead": "Culture, gaming, and",
+      "em": "entertainment"
     },
     {
       "lead": "News coverage focused on reporting the",
@@ -28,6 +32,10 @@
     },
     {
       "label": "newsroom .......",
+      "status": "ONLINE"
+    },
+    {
+      "label": "media ..........",
       "status": "ONLINE"
     }
   ],
@@ -48,8 +56,14 @@
     {
       "site": "newsroom",
       "id": "FILE 03 / NEWSROOM",
+      "title": "Lucid Era Newsroom",
+      "text": "Investigations and commentary. A progressive newsroom that publishes sourced, documented reporting and labels commentary as commentary."
+    },
+    {
+      "site": "media",
+      "id": "FILE 04 / MEDIA",
       "title": "Lucid Era Media",
-      "text": "Investigations and media. A progressive newsroom that publishes sourced, documented reporting and labels commentary as commentary."
+      "text": "Culture, gaming, and entertainment. A podcast and a YouTube channel about games, movies, TV, music, and the culture around them."
     }
   ]
 }

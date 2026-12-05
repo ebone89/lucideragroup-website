@@ -8,6 +8,7 @@
 .hero-home h1 .line + .line{margin-top:.15em}
 
 @media (min-width:681px){.hero-home .wrap{grid-template-columns:220px 1fr;gap:28px}}
+@media (min-width:1024px){.hero-home .wrap{max-width:1200px;grid-template-columns:300px 1fr;gap:36px}}
 
 .prose .standards{list-style:none;margin:0;padding:0}
 .standards li{display:grid;grid-template-columns:84px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--slate-2)}
@@ -15,3 +16,6 @@
 .standards .id{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:.1em;padding-top:5px}
 .prose .standards p{margin:0}
 @media (max-width:680px){.standards li{grid-template-columns:1fr;gap:4px}}
+
+@media (min-width:681px) and (max-width:1023px){#services .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){#services .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}

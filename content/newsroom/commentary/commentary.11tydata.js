@@ -5,7 +5,7 @@ export default {
   plexSansWeights: "300;400;500;600",
   layout: "newsroom/_layouts/commentary.njk",
   eleventyComputed: {
-    pageTitle: (data) => `${data.title} | Lucid Era Media Commentary`,
+    pageTitle: (data) => `${data.title} | Lucid Era Newsroom Commentary`,
     description: (data) => data.summary || data.data.newsroom.commentary.description,
     permalink: (data) => (isPublished(data) ? `/newsroom/commentary/${data.page.fileSlug}/index.html` : false),
   },

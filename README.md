@@ -1,18 +1,19 @@
 # Lucid Era Group websites
 
-This repository builds four websites with Eleventy and serves them from one Cloudflare Worker:
+This repository builds five websites with Eleventy and serves them from one Cloudflare Worker:
 
 - Lucid Era Group headquarters (`hq`), at lucideragroup.com
 - Lucid Era Technologies (`technologies`)
 - Lucid Era Strategies (`strategies`)
-- Lucid Era Media, the newsroom (`newsroom`)
+- Lucid Era Newsroom (`newsroom`)
+- Lucid Era Media, the podcast and YouTube channel (`media`)
 
 Content is edited in a Decap CMS editor at `/admin/` on the headquarters site. Saving in the editor commits to this repository, and Cloudflare rebuilds and deploys the Worker.
 
 ## What lives where
 
-- `src/` holds the templates. Each site has its own folder (`src/hq/`, `src/technologies/`, `src/strategies/`, `src/newsroom/`) with its layout in `_layouts/`, its pages, and its own `assets/css/site.css`. `src/_shared/` holds the shared stylesheet, the logos, and the page head partial. `src/_lib/lib.js` holds the template filters.
-- `content/` holds everything the editor changes: page text and service lists as JSON in `content/<site>/data/`, newsroom investigations, commentary, and episodes, Strategies research entries, and uploaded files in `content/<site>/uploads/`.
+- `src/` holds the templates. Each site has its own folder (`src/hq/`, `src/technologies/`, `src/strategies/`, `src/newsroom/`, `src/media/`) with its layout in `_layouts/`, its pages, and its own `assets/css/site.css`. `src/_shared/` holds the shared stylesheet, the logos, and the page head partial. `src/_lib/lib.js` holds the template filters.
+- `content/` holds everything the editor changes: page text and service lists as JSON in `content/<site>/data/`, newsroom investigations and commentary, Media podcast episodes and videos, Strategies research entries, and uploaded files in `content/<site>/uploads/`.
 - `src/admin/` builds the editor at `/admin/`: the page, the Decap configuration generated from `sites.config.json`, and the script that shrinks images before upload.
 - `worker.js` and `wrangler.jsonc` define the Worker. It picks the site by hostname, serves the built files, handles the GitHub sign-in for the editor at `/api/auth`, sets security headers, and redirects old URLs.
 - `sites.config.json` lists each site's hostnames and public URL, and the repository and branch the editor saves to.
@@ -33,7 +34,7 @@ Node 22.12 or later and Python 3 are required. `.node-version` pins the build to
 - `npm run check` builds, then checks links, metadata, wording, and comments.
 - `npx @11ty/eleventy --serve` builds and serves `dist/` at `http://localhost:8080`, rebuilding on save.
 
-With `--serve`, open `http://localhost:8080/hq/`, `/technologies/`, `/strategies/`, or `/newsroom/`. Links inside a site work there; the headquarters cards point at `/_preview/` paths that only the Worker serves.
+With `--serve`, open `http://localhost:8080/hq/`, `/technologies/`, `/strategies/`, `/newsroom/`, or `/media/`. Links inside a site work there; the headquarters cards point at `/_preview/` paths that only the Worker serves.
 
 To screenshot every page at desktop and phone width, run `npm run build` and then `node tools/screenshot.js`. It needs Playwright installed where Node can find it, writes images to the system temp folder (set `SHOT_DIR` to change that), and prints `OVERFLOW` or `BROKEN` lines for any problem.
 
@@ -46,10 +47,11 @@ The collections are grouped by site:
 - Headquarters: Pages
 - Technologies: Pages, and Technologies: Services
 - Strategies: Pages, Strategies: Services, and Strategies: Research
-- Newsroom: Investigations, Newsroom: Commentary, and Newsroom: Episodes
-- Newsroom: Home and Media text, Newsroom: What We Stand For, and Newsroom: Standards
+- Newsroom: Investigations and Newsroom: Commentary
+- Newsroom: Page text, Newsroom: What We Stand For, and Newsroom: Standards
+- Media: Podcast episodes, Media: Videos, and Media: Page text
 
-The Pages and text collections, and both Services collections, edit the fixed text of each page: headings, introductions, service lists, and the page title and search description. Strategies: Research holds research entries, each with an optional PDF. Newsroom: Investigations, Commentary, and Episodes hold the newsroom's articles and podcast episodes. An episode's link to Spotify, YouTube, Apple Podcasts, or Buzzsprout shows as an embedded player; any other link shows as a plain Listen link.
+The Pages and text collections, and both Services collections, edit the fixed text of each page: headings, introductions, service lists, and the page title and search description. Strategies: Research holds research entries, each with an optional PDF. Newsroom: Investigations and Commentary hold the newsroom's articles. Media: Podcast episodes and Media: Videos hold the podcast and YouTube entries. A link to Spotify, YouTube, Apple Podcasts, or Buzzsprout shows as an embedded player; any other link shows as a plain Listen or Watch button. The Media page text holds the optional show and channel links, which add a button to the Podcast and Videos pages once filled in.
 
 Entries marked Draft are saved to the repository but never published or listed. Untick Draft and save again to publish.
 
@@ -106,7 +108,7 @@ Redeploy the Worker, or push a commit to trigger a build, so it picks up the sec
 
 When a site gets its own domain, add every hostname it answers on to that site's `hosts` (for example both `example.com` and `www.example.com`), set its `url` to the public address such as `https://example.com`, and commit. Then add the same hostnames as custom domains on the Worker in Cloudflare. A site with an empty `url` is reached through `/_preview/<site>/` on the headquarters host, and the headquarters cards link there.
 
-Until the newsroom has its own domain, its pages are served from `/_preview/newsroom/` and marked noindex, so they will not appear in search results. The same is true of Technologies and Strategies. Add each site's domain to `sites.config.json` at cutover, or as soon as the domain is ready, so its pages can be indexed.
+Until the newsroom has its own domain, its pages are served from `/_preview/newsroom/` and marked noindex, so they will not appear in search results. The same is true of Technologies, Strategies, and Media. Add each site's domain to `sites.config.json` at cutover, or as soon as the domain is ready, so its pages can be indexed.
 
 `cms.branch` is the branch the editor saves to; it must be the Worker's production branch. `cms.baseUrl` stays empty so the editor signs in through `/api/auth` on its own host. Set it only if the editor must sign in through a different host.
 
@@ -119,7 +121,7 @@ lucideragroup.com is currently served by an older Worker. Nothing here changes i
 3. In the `lucidera-sites` Worker's build settings, change the production branch to `main`. In `sites.config.json`, change `cms.branch` to `main` and commit that to `main`.
 4. Remove lucideragroup.com and www.lucideragroup.com from the old Worker and add them as custom domains on `lucidera-sites`.
 5. In the GitHub OAuth App, change the homepage URL to `https://lucideragroup.com` and the callback URL to `https://lucideragroup.com/api/auth/callback`. Sign in at `https://lucideragroup.com/admin/` to confirm.
-6. Add the newsroom's domain, and the Technologies and Strategies domains once they exist, to `sites.config.json` as described above, and add them as custom domains on `lucidera-sites`. Until then those sites stay under `/_preview/` and out of search results.
+6. Add the newsroom's domain, and the Technologies, Strategies, and Media domains once they exist, to `sites.config.json` as described above, and add them as custom domains on `lucidera-sites`. Until then those sites stay under `/_preview/` and out of search results.
 7. Disconnect the old Worker from the repository, or delete it.
 
 ## Old links
@@ -131,6 +133,6 @@ On the headquarters host, the Worker permanently redirects the old page addresse
 - `/technologies.html` to the Technologies home page
 - `/investigations.html` to the newsroom investigations page
 - `/east-palatka-data-center.html` to the East Palatka investigation
-- `/media.html` to the newsroom media page
+- `/media.html` to the Lucid Era Media home page
 
 Redirects to a branch site go to its `url` from `sites.config.json`, or to its `/_preview/<site>/` path until it has one.

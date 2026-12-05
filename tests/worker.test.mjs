@@ -10,6 +10,12 @@ const newsCfg = structuredClone(config);
 newsCfg.sites.newsroom.hosts = ['news.test'];
 newsCfg.sites.newsroom.url = 'https://news.test';
 
+const allCfg = structuredClone(config);
+for (const site of ['technologies', 'strategies', 'newsroom', 'media']) {
+  allCfg.sites[site].hosts = [`${site}.test`];
+  allCfg.sites[site].url = `https://${site}.test`;
+}
+
 function makeEnv(assetResponder) {
   const seen = [];
   return {
@@ -80,8 +86,8 @@ test('HQ host never serves another site folder by its bare path', async () => {
 
 test('preview path maps to the named site and is marked noindex', async () => {
   const env = makeEnv();
-  const res = await get('https://lucideragroup.com/_preview/newsroom/media/', env);
-  assert.deepEqual(env.seen, ['/newsroom/media/']);
+  const res = await get('https://lucideragroup.com/_preview/media/podcast/', env);
+  assert.deepEqual(env.seen, ['/media/podcast/']);
   assert.equal(res.headers.get('X-Robots-Tag'), 'noindex');
 });
 
@@ -134,7 +140,8 @@ test('legacyRedirect targets', () => {
   assert.equal(legacyRedirect('/about.html', config), '/about/');
   assert.equal(legacyRedirect('/technologies.html', config), '/_preview/technologies/');
   assert.equal(legacyRedirect('/investigations.html', config), '/_preview/newsroom/investigations/');
-  assert.equal(legacyRedirect('/media.html', newsCfg), 'https://news.test/media/');
+  assert.equal(legacyRedirect('/media.html', config), '/_preview/media/');
+  assert.equal(legacyRedirect('/media.html', allCfg), 'https://media.test/');
   assert.equal(legacyRedirect('/about/', config), null);
 });
 
@@ -142,7 +149,7 @@ test('legacy paths on HQ return 301', async () => {
   const env = makeEnv();
   const res = await get('https://lucideragroup.com/media.html', env);
   assert.equal(res.status, 301);
-  assert.equal(res.headers.get('Location'), '/_preview/newsroom/media/');
+  assert.equal(res.headers.get('Location'), '/_preview/media/');
   assert.deepEqual(env.seen, []);
 });
 
@@ -172,11 +179,6 @@ test('non-admin CSP omits unpkg and eval', async () => {
   assert.match(csp, /frame-ancestors 'none'/);
 });
 
-const allCfg = structuredClone(config);
-for (const site of ['technologies', 'strategies', 'newsroom']) {
-  allCfg.sites[site].hosts = [`${site}.test`];
-  allCfg.sites[site].url = `https://${site}.test`;
-}
 const PODCAST_HOSTS = /frame-src https:\/\/open\.spotify\.com https:\/\/www\.youtube-nocookie\.com https:\/\/embed\.podcasts\.apple\.com https:\/\/www\.buzzsprout\.com/;
 
 test('HQ, Technologies, and Strategies CSP allow only same-origin scripts and no frames', async () => {
@@ -192,14 +194,25 @@ test('HQ, Technologies, and Strategies CSP allow only same-origin scripts and no
   }
 });
 
-test('newsroom CSP allows the chart CDN, inline scripts, and podcast frames', async () => {
-  for (const [url, cfg] of [['https://newsroom.test/media/', allCfg],
-    ['https://lucideragroup.com/_preview/newsroom/media/', config]]) {
+test('newsroom CSP allows the chart CDN and inline scripts but no frames', async () => {
+  for (const [url, cfg] of [['https://newsroom.test/investigations/', allCfg],
+    ['https://lucideragroup.com/_preview/newsroom/investigations/', config]]) {
     const res = await get(url, makeEnv(), {}, cfg);
     const csp = res.headers.get('Content-Security-Policy');
     assert.match(csp, /script-src 'self' https:\/\/cdn\.jsdelivr\.net 'unsafe-inline'/, url);
+    assert.match(csp, /frame-src 'none'/, url);
+    assert.doesNotMatch(csp, /spotify|unpkg|unsafe-eval/, url);
+  }
+});
+
+test('media CSP allows podcast and video frames but only same-origin scripts', async () => {
+  for (const [url, cfg] of [['https://media.test/podcast/', allCfg],
+    ['https://lucideragroup.com/_preview/media/podcast/', config]]) {
+    const res = await get(url, makeEnv(), {}, cfg);
+    const csp = res.headers.get('Content-Security-Policy');
+    assert.match(csp, /script-src 'self'(;|$)/, url);
     assert.match(csp, PODCAST_HOSTS, url);
-    assert.doesNotMatch(csp, /unpkg|unsafe-eval/, url);
+    assert.doesNotMatch(csp, /jsdelivr|unpkg|unsafe-eval/, url);
   }
 });
 

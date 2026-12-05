@@ -5,6 +5,7 @@
     "hq":           { "hosts": ["lucideragroup.com", "www.lucideragroup.com"], "url": "https://lucideragroup.com" },
     "technologies": { "hosts": [], "url": "" },
     "strategies":   { "hosts": [], "url": "" },
-    "newsroom":     { "hosts": [], "url": "" }
+    "newsroom":     { "hosts": [], "url": "" },
+    "media":        { "hosts": [], "url": "" }
   }
 }

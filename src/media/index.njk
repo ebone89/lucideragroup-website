@@ -1,0 +1,46 @@
+---
+permalink: /media/index.html
+eleventyComputed:
+  title: "{{ data.media.home.title | safe }}"
+  description: "{{ data.media.home.description | safe }}"
+---
+{% from "dots.njk" import leader %}
+{% set home = data.media.home %}
+<section class="hero hero-home"><div class="wrap">
+  <img src="{{ '/assets/images/lucid-era-logo-main.png' | rel(siteUrl) }}" alt="Lucid Era Media logo" width="240" height="240">
+  <div>
+    <div class="kicker">{{ home.kicker }}</div>
+    <h1>{{ home.headLead }} <em>{{ home.headEm }}</em><span class="cursor"></span></h1>
+    <p>{{ home.intro }}</p>
+    <div class="readout"><div>{{ home.readoutCommand }}</div>{% for line in home.readout %}{{ leader(line.label, 14) }} <b>{{ line.status }}</b>{% if not loop.last %}<br>{% endif %}{% endfor %}</div>
+  </div>
+</div></section>
+
+<section class="sec channels" id="channels"><div class="wrap">
+  <h2>// {{ home.channelsHeading }}</h2>
+  <div class="grid">
+    {% for card in home.channels %}
+    <a class="card" href="{{ card.href | rel(siteUrl) }}"><div class="id">{{ card.id }}</div><h3>{{ card.title }}</h3><p>{{ card.text }}</p><span class="go">&gt; {{ card.link }}_</span></a>
+    {% endfor %}
+  </div>
+</div></section>
+
+{% if collections.episodes.length or collections.videos.length %}
+<section class="sec" id="latest"><div class="wrap">
+  <h2>// {{ home.latestHeading }}</h2>
+  <div class="grid">
+    {% if collections.episodes.length %}{% set entry = collections.episodes[0] %}
+    <a class="card" href="{{ ('/podcast/' + entry.fileSlug + '/') | rel(siteUrl) }}"><div class="id">PODCAST / EPISODE {% if entry.data.episode < 10 %}0{% endif %}{{ entry.data.episode }}</div><h3>{{ entry.data.title }}</h3><span class="go">&gt; {{ data.media.podcast.episodeLink }}_</span></a>
+    {% endif %}
+    {% if collections.videos.length %}{% set entry = collections.videos[0] %}
+    <a class="card" href="{{ ('/videos/' + entry.fileSlug + '/') | rel(siteUrl) }}"><div class="id">VIDEO{% if entry.data.date %} / {{ entry.data.date | readableDate | upper }}{% endif %}</div><h3>{{ entry.data.title }}</h3>{% if entry.data.summary %}<p>{{ entry.data.summary }}</p>{% endif %}<span class="go">&gt; {{ data.media.videos.videoLink }}_</span></a>
+    {% endif %}
+  </div>
+</div></section>
+{% endif %}
+
+<section class="sec cta" id="contact"><div class="wrap">
+  <h2>// {{ home.contactHeading }}</h2>
+  <p>{{ home.contactText }}</p>
+  <a class="btn" href="mailto:ethan@lucideragroup.com?subject=Lucid%20Era%20Media">&gt; {{ home.contactButton }}_</a>
+</div></section>
