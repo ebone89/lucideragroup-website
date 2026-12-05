@@ -1,23 +1,15 @@
 {
-  "title": "Lucid Era Group | Headquarters",
+  "title": "Lucid Era Group | HQ",
   "description": "Lucid Era Group is the Palatka, Florida home of four services: Lucid Era Technologies, Lucid Era Strategies, Lucid Era Newsroom, and Lucid Era Media.",
   "kicker": "PALATKA, FLORIDA",
   "headline": [
     {
-      "lead": "IT support and",
-      "em": "consultations"
+      "lead": "Welcome to",
+      "em": ""
     },
     {
-      "lead": "Research and strategic",
-      "em": "planning"
-    },
-    {
-      "lead": "Culture, gaming, and",
-      "em": "entertainment"
-    },
-    {
-      "lead": "News coverage focused on reporting the",
-      "em": "truth"
+      "lead": "Lucid Era Group",
+      "em": "HQ"
     }
   ],
   "readoutCommand": "$ status --all",

@@ -7,7 +7,7 @@
 <nav class="site-nav"><div class="wrap">
   <a class="wordmark" href="{{ '/' | rel(siteUrl) }}"><img src="{{ '/assets/images/lucid-era-detective-mark.png' | rel(siteUrl) }}" alt="" width="28" height="28"><div>LUCID_ERA<span>://newsroom</span></div></a>
   <ul>
-    <li><a href="{{ (('/' | rel(siteUrl)) | replace('index.html', '')) + '../hq/index.html' if preview else config.hubUrl }}" title="Lucid Era Group headquarters">HQ</a></li>
+    <li><a href="{{ (('/' | rel(siteUrl)) | replace('index.html', '')) + '../hq/index.html' if preview else config.hubUrl }}" title="Lucid Era Group HQ">HQ</a></li>
     <li><a href="{{ '/investigations/' | rel(siteUrl) }}"{% if siteUrl and siteUrl.startsWith('/investigations/') %} aria-current="page"{% endif %}>Investigations</a></li>
     <li><a href="{{ '/commentary/' | rel(siteUrl) }}"{% if siteUrl and siteUrl.startsWith('/commentary/') %} aria-current="page"{% endif %}>Commentary</a></li>
     <li><a href="{{ '/stand/' | rel(siteUrl) }}"{% if siteUrl == '/stand/' %} aria-current="page"{% endif %}>What we stand for</a></li>

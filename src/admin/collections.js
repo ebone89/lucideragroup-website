@@ -57,11 +57,11 @@ function folder(name, label, site, dir, fields) {
   };
 }
 
-const hq = files("hq_pages", "Headquarters: Pages", "hq", [
+const hq = files("hq_pages", "HQ: Pages", "hq", [
   file("hq", "home", "Home", [
     ...meta,
     str("kicker", "Kicker"),
-    list("headline", "Headline lines", [str("lead", "Line text"), str("em", "Highlighted words")]),
+    list("headline", "Headline lines", [str("lead", "Line text"), str("em", "Highlighted words", { required: false })]),
     str("readoutCommand", "Readout command"),
     list("readout", "Status readout", [
       str("label", "Label", { hint: "Dots are part of the label. Keep labels the same length so the statuses line up." }),
