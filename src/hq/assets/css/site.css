@@ -1,6 +1,3 @@
-:root{--accent:#36A03E}
-
-.hero{border-bottom:0}
 .hero-home h1{font-size:clamp(28px,3.6vw,44px);line-height:1.15;overflow-wrap:normal;text-wrap:balance}
 .hero-home h1 .line{display:block}
 .hero-home h1 .line + .line{margin-top:.15em}

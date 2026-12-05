@@ -1,5 +1,3 @@
-:root{--accent:#36A03E}
-
 .tree{list-style:none;font-family:'IBM Plex Mono',monospace;font-size:14px;line-height:1.5;color:var(--dim);background:var(--ink);border:1px solid var(--slate-2);border-left:3px solid var(--accent);padding:16px 18px}
 .tree li.root{display:block}
 .tree .root{color:var(--mist);margin-bottom:2px;overflow-wrap:anywhere}

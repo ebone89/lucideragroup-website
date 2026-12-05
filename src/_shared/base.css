@@ -2,7 +2,6 @@
   --ink:#151513; --night:#0E1A1B; --slate:#1F3E42; --slate-2:#2A4C50; --mist:#3F5C5E;
   --green:#36A03E; --phosphor:#5BE36B; --paper:#E9E1CC; --manila:#D8C08A; --stamp:#A3322A;
   --text:#C9D6D2; --dim:#86A09B;
-  /* Each site overrides --accent in its own site.css. */
   --accent:#36A03E;
 }
 
@@ -27,7 +26,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;background:rep
 .site-nav ul a:hover::before,.site-nav ul a[aria-current="page"]::before{opacity:1}
 .site-nav ul a[aria-current="page"]{color:var(--phosphor)}
 
-.hero{background:radial-gradient(ellipse at 75% 30%,rgba(54,160,62,.10) 0%,var(--night) 60%);padding:70px 0 60px;border-bottom:1px solid var(--slate-2)}
+.hero{background:radial-gradient(ellipse at 75% 30%,rgba(54,160,62,.10) 0%,var(--night) 60%);padding:70px 0 60px}
 .hero .wrap{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center}
 .hero img{width:100%;filter:drop-shadow(0 0 24px rgba(54,160,62,.25))}
 @media(min-width:1024px){.hero .wrap{grid-template-columns:340px 1fr;gap:48px}}
