@@ -10,7 +10,7 @@
   "methodHeading": "METHODOLOGY",
   "method": "We work from public records: county procurement files, state grant agreements, legislative funding requests, property records, corporate filings, and campaign finance data. We request what is not already published under Chapter 119, Florida Statutes.\n\nEvery factual claim in a report carries one of three tags. **Verified** means we have the primary source document. **Reported** means it comes from credible news coverage. **Inferred** means it is a logical conclusion from verified facts that we have not independently confirmed, and we say so in the text.\n\nSource documents are archived. Each report ends with a methodology note listing what it is based on, and reports are updated as new records come in.",
   "labHeading": "VERIFICATION LAB",
-  "labIntro": "Deepfakes and edited media travel fast, especially around elections and local fights. Our verification lab checks images, video, and audio before we report on them, and we will look at material readers send us.",
+  "labIntro": "Deepfakes and edited media travel fast, especially around elections and political fights. Our verification lab checks images, video, and audio before we report on them, and we will look at material readers send us.",
   "labChecks": [
     { "title": "Provenance", "text": "Where did it first appear, who posted it, and does an earlier or original version exist?" },
     { "title": "File and metadata", "text": "What the file itself says about when, where, and how it was made or edited." },
