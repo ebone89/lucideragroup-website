@@ -128,7 +128,7 @@
 .note-line{margin-top:18px;max-width:640px}
 .note-line a,.md-go a{font-family:'IBM Plex Mono',monospace;font-size:13px}
 .note-line a{color:var(--phosphor)}
-.label-tag{text-transform:uppercase;letter-spacing:.14em;color:var(--manila)}
+.label-tag{text-transform:uppercase;letter-spacing:.14em;color:var(--phosphor)}
 
 .doc .article-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.25rem}
 .doc .article-tags span{display:inline-block;background:rgba(29,158,117,0.12);border:1px solid var(--teal-700);color:var(--teal-400);font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:3px 10px;border-radius:2px}

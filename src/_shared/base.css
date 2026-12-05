@@ -30,7 +30,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;background:rep
 .hero .wrap{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center}
 .hero img{width:100%;filter:drop-shadow(0 0 24px rgba(54,160,62,.25))}
 @media(min-width:1024px){.hero .wrap{grid-template-columns:340px 1fr;gap:48px}}
-.kicker{font-family:'Special Elite',monospace;color:var(--manila);font-size:15px;letter-spacing:.08em;margin-bottom:10px}
+.kicker{font-family:'Special Elite',monospace;color:var(--phosphor);font-size:15px;letter-spacing:.08em;margin-bottom:10px}
 .hero h1{font-family:'IBM Plex Mono',monospace;font-weight:700;color:#fff;font-size:clamp(28px,4.6vw,48px);line-height:1.1;margin-bottom:18px;overflow-wrap:anywhere}
 .hero h1 em{font-style:normal;color:var(--phosphor);text-shadow:0 0 12px rgba(91,227,107,.45)}
 .cursor{display:inline-block;width:.55em;height:1em;background:var(--phosphor);vertical-align:-.12em;animation:blink 1s steps(1) infinite}
