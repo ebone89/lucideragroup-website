@@ -3,12 +3,12 @@
 .hero-home h1 .line + .line{margin-top:.15em}
 
 .service{margin-bottom:2em}
-.service .id{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:.1em}
+.service .id{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:.12em}
 
 .prose .standards{list-style:none;margin:0;padding:0}
 .standards li{display:grid;grid-template-columns:84px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--slate-2)}
 .standards li:first-child{padding-top:0}
-.standards .id{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:.1em;padding-top:5px}
+.standards .id{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:.12em;padding-top:5px}
 .prose .standards p{margin:0}
 @media (max-width:680px){.standards li{grid-template-columns:1fr;gap:4px}}
 
