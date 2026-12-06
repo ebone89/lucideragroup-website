@@ -1,8 +1,8 @@
-# Lucid Era Group websites
+# The Lucid Era Group websites
 
 This repository builds five websites with Eleventy and serves them from one Cloudflare Worker:
 
-- Lucid Era Group headquarters (`hq`), at lucideragroup.com
+- The Lucid Era Group HQ (`hq`), at lucideragroup.com
 - Lucid Era Technologies (`technologies`)
 - Lucid Era Strategies (`strategies`)
 - Lucid Era Newsroom (`newsroom`)

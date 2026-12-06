@@ -12,7 +12,7 @@ import check_sites  # noqa: E402
 
 REAL_HQ_PAGES = list(check_sites.REQUIRED_PAGES["hq"])
 
-HUB = '<a href="https://lucideragroup.com">A Lucid Era Group company</a>'
+HUB = '<a href="https://lucideragroup.com">Part of The Lucid Era Group</a>'
 CSS = "body{color:red}\n@media (prefers-reduced-motion: reduce){.cursor{animation:none}}\n"
 LOGOS = ["lucid-era-logo-main.png", "lucid-era-detective-mark.png"]
 CONFIG = {
