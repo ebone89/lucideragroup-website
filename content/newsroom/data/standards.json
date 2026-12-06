@@ -1,6 +1,6 @@
 {
   "title": "Standards and Disclosure | Lucid Era Newsroom",
-  "description": "How Lucid Era Newsroom works: public sources, documented methods, labeled commentary, corrections, the client firewall, who runs the newsroom, and how to send tips.",
+  "description": "How Lucid Era Newsroom works: on-the-record sources, documented methods, labeled commentary, corrections, the client firewall, who runs the newsroom, and how to send tips.",
   "kicker": "STANDARDS AND DISCLOSURE",
   "heading": "We show our work.",
   "intro": "Lucid Era Newsroom is an independent accountability newsroom headquartered in Palatka, Florida. Lucid Era Investigations is our reporting section. These are the rules we hold ourselves to.",
@@ -9,7 +9,7 @@
       "heading": "OUR PRINCIPLES",
       "body": "",
       "panels": [
-        { "label": "PRINCIPLE 01", "title": "Public sources only", "text": "Every factual claim is sourced from public records, government filings, or documented public statements. No anonymous allegations without corroboration." },
+        { "label": "PRINCIPLE 01", "title": "On-the-record sources", "text": "Every factual claim is sourced from public records, government filings, primary documents, documented public statements, or on-the-record interviews. No anonymous allegations without corroboration." },
         { "label": "PRINCIPLE 02", "title": "Show your work", "text": "Methodology is documented and defensible. We cite sources, explain our process, and welcome scrutiny of our findings." },
         { "label": "PRINCIPLE 03", "title": "No advertising", "text": "Lucid Era Newsroom carries no paid advertising and accepts no money from the people or entities we cover. Independence is non-negotiable." },
         { "label": "PRINCIPLE 04", "title": "Community first", "text": "Our coverage puts the perspectives of working people, renters, and underserved communities ahead of institutional PR." }
