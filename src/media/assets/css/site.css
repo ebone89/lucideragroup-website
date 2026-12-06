@@ -7,7 +7,7 @@
 
 .channels .card{min-height:200px}
 
-.status{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--green);border:1px dashed var(--slate-2);background:var(--ink);padding:16px 18px;max-width:560px;overflow-wrap:anywhere}
+.status{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--green);background:var(--ink);padding:16px 18px;max-width:560px;overflow-wrap:anywhere}
 .status div{color:var(--dim)}
 .status b{color:var(--phosphor);font-weight:400}
 .status-note{margin-top:18px;max-width:640px}

@@ -11,8 +11,8 @@
 .svc-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;align-items:start;padding-top:50px}
 /* align-items:start on the grid keeps the sticky nav from stretching to the full row height */
 .svc-layout > nav{position:sticky;top:20px}
-.svc-body section{padding-bottom:34px;margin-bottom:34px;border-bottom:1px dashed var(--slate-2)}
-.svc-body section:last-child{border-bottom:0}
+.svc-body section{padding-bottom:34px;margin-bottom:34px}
+.svc-body section:last-child{margin-bottom:0}
 .svc-body .id{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:.12em}
 .svc-body h2{font-family:'IBM Plex Mono',monospace;color:var(--white);font-size:22px;margin:6px 0 12px;line-height:1.25}
 .svc-body p{margin-bottom:1em;max-width:680px}
